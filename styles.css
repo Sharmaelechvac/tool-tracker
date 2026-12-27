@@ -332,3 +332,21 @@ html[data-theme="dark"] .count-badge { color: #fff; }
 .group-units { border-top: .5px solid var(--sep); }
 .unit-row { padding-left: 22px; }
 .unit-title { font-size: 15px; }
+
+.motor-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 16px;
+  vertical-align: 1px;
+  letter-spacing: -.1px;
+}
+.motor-badge.brushless { background: rgba(52, 199, 89, .16); color: #1f8f43; }
+.motor-badge.brushed { background: rgba(142, 142, 147, .18); color: #636366; }
+html[data-theme="dark"] .motor-badge.brushless { background: rgba(48, 209, 88, .2); color: #30d158; }
+html[data-theme="dark"] .motor-badge.brushed { background: rgba(142, 142, 147, .28); color: #d1d1d6; }
+.specs .kv .v { text-align: right; }
+.specs .motor-badge { margin-left: 0; }

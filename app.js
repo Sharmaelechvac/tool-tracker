@@ -5,6 +5,40 @@
   var THEME_KEY = "sharmaToolTracker.theme";
   var LAYOUT_KEY = "sharmaToolTracker.layout";
   var RETIRED_SEED_IDS = ["TT-011"];
+  // Previous catalog names. A saved tool still using one of these gets the sharper seed name.
+  // A name someone typed themselves is left alone.
+  var PREVIOUS_SEED_NAMES = {
+    "TT-001": ["M12 Subcompact Brushless 1/4 in. Hex Impact Driver (Bare Tool)"],
+    "TT-002": ["M12 Subcompact Brushless 1/4 in. Hex Impact Driver (Bare Tool)"],
+    "TT-003": ["M18 Compact Brushless 1/2 in. Drill/Driver"],
+    "TT-004": ["M18 Compact Brushless 1/4 in. Hex Impact Driver"],
+    "TT-005": ["M18 HACKZALL Reciprocating Saw"],
+    "TT-006": ["M18 LED Work Light"],
+    "TT-007": ["M18 Multi-Tool"],
+    "TT-012": ["M18 REDLITHIUM XC 5.0Ah Battery Pack"],
+    "TT-013": ["M18 REDLITHIUM XC 5.0Ah Battery Pack"],
+    "TT-014": ["M18 REDLITHIUM XC 5.0Ah Battery Pack"],
+    "TT-015": ["M18 REDLITHIUM XC 5.0Ah Battery Pack"],
+    "TT-016": ["M18 Brushless 1 in. SDS-Plus D-Handle Rotary Hammer (Tool-Only)"],
+    "TT-017": ["M12 FUEL Compact 2-1/2 in. Band Saw (Tool-Only)"],
+    "TT-018": ["M12 Cable Stapler (Bare Tool)"],
+    "TT-019": ["8-Ton Hydraulic Knockout Punch Kit (1/2 in. to 2 in.)"],
+    "TT-020": ["PACKOUT Crate"],
+    "TT-021": ["PACKOUT Crate"],
+    "TT-022": ["PACKOUT Crate"],
+    "TT-023": ["PACKOUT Crate"],
+    "TT-024": ["PACKOUT Crate"],
+    "TT-025": ["PACKOUT Crate"],
+    "TT-026": ["22 in. PACKOUT Large Tool Box"],
+    "TT-027": ["22 in. PACKOUT Large Tool Box"],
+    "TT-028": ["PACKOUT Cabinet, Red"],
+    "TT-029": ["PACKOUT Large Wall Plate, Black"],
+    "TT-030": ["PACKOUT Wall and Floor Mounting Plate"],
+    "TT-031": ["PACKOUT Wall and Floor Mounting Plate"],
+    "TT-032": ["PACKOUT Wall and Floor Mounting Plate"],
+    "TT-033": ["Milwaukee 24 in. REDSTICK Box Level"],
+    "TT-034": ["Milwaukee 48 in. REDSTICK Box Level"]
+  };
   var STATUSES = {
     available: "Available",
     checked_out: "Checked Out",
@@ -99,6 +133,7 @@
       vendor: "", vendorItem: "", url: "", photo: "",
       status: "available", condition: "", notes: "",
       holderType: "", holder: "", checkedOutAt: "",
+      motorType: "", platform: "", series: "", releaseDate: "", purchaseDate: "", warranty: "", keySpecs: "",
       history: []
     }, t || {});
     if (!out.id) out.id = out.tag || nextTag();
@@ -321,7 +356,7 @@
     list.forEach(function (t) {
       html += '<button class="row" data-open="' + esc(t.id) + '">' +
         '<img class="thumb" src="' + esc(photoSrc(t)) + '" alt="">' +
-        '<div class="row-main"><div class="row-title">' + esc(t.name) + "</div>" +
+        '<div class="row-main"><div class="row-title">' + esc(t.name) + motorBadge(t) + "</div>" +
         '<div class="row-meta">' + esc(unitLine(t)) + "</div>" +
         '<div class="row-meta">' + esc(holderText(t)) + "</div></div>" +
         '<div class="row-side"><span class="badge ' + esc(t.status) + '">' + esc(STATUSES[t.status]) + '</span><span class="chev">›</span></div>' +
@@ -417,6 +452,9 @@
     if (t.checkedOutAt) html += kv("Checked out", fmtTime(t.checkedOutAt));
     html += kv("Serial number", t.serial || "Not entered");
     html += kv("Category", t.category || "—");
+    html += "</div>";
+    html += specsCard(t);
+    html += '<div class="list">';
     if (t.price != null && t.price !== "") html += kv("Purchase price", money(t.price));
     if (t.priceNote) html += kv("Price note", t.priceNote);
     if (t.url) html += '<div class="kv"><span class="k">Product link</span><span class="v"><a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.vendor || "Open link") + "</a></span></div>";
@@ -460,6 +498,35 @@
     $("delBtn").addEventListener("click", function () { deleteTool(t.id); });
     $("maintBtn").addEventListener("click", function () { toggleFlag(t.id, "maintenance"); });
     $("missBtn").addEventListener("click", function () { toggleFlag(t.id, "missing"); });
+  }
+
+
+  function motorBadge(t) {
+    var m = t.motorType || "";
+    if (m !== "Brushless" && m !== "Brushed") return "";
+    return ' <span class="motor-badge ' + m.toLowerCase() + '">' + esc(m) + "</span>";
+  }
+
+  function specValue(v) {
+    return v == null || v === "" ? "—" : v;
+  }
+
+  function specsCard(t) {
+    var motor = t.motorType || "";
+    var motorHtml = (motor === "Brushless" || motor === "Brushed")
+      ? '<span class="motor-badge ' + motor.toLowerCase() + '">' + esc(motor) + "</span>"
+      : esc(specValue(motor));
+    var platform = [t.platform, t.series].filter(function (x) { return x; }).join(" · ");
+    var html = '<div class="section-label">Specifications</div><div class="list specs">';
+    html += '<div class="kv"><span class="k">Motor type</span><span class="v">' + motorHtml + "</span></div>";
+    html += kv("Platform / series", specValue(platform));
+    html += kv("Release date", specValue(t.releaseDate));
+    html += kv("Purchase date", specValue(t.purchaseDate));
+    html += kv("Warranty", specValue(t.warranty));
+    html += kv("Price", t.price != null && t.price !== "" ? money(t.price) : "—");
+    html += kv("Key specs", specValue(t.keySpecs));
+    html += "</div>";
+    return html;
   }
 
   function kv(k, v) {
@@ -646,6 +713,13 @@
     html += '<div class="field"><label for="fUrl">Product link</label><input id="fUrl" type="url" value="' + esc(t.url) + '" placeholder="https://"></div>';
     html += '<div class="field"><label for="fCond">Condition notes</label><input id="fCond" value="' + esc(t.condition) + '"></div>';
     html += '<div class="field"><label for="fNotes">Notes</label><textarea id="fNotes">' + esc(t.notes) + "</textarea></div>";
+    html += '<div class="field-row"><div class="field"><label for="fMotor">Motor type</label><input id="fMotor" value="' + esc(t.motorType || "") + '" placeholder="Brushless or Brushed"></div>' +
+      '<div class="field"><label for="fPlatform">Platform</label><input id="fPlatform" value="' + esc(t.platform || "") + '" placeholder="M18, PACKOUT…"></div></div>';
+    html += '<div class="field"><label for="fSeries">Series</label><input id="fSeries" value="' + esc(t.series || "") + '" placeholder="FUEL, REDSTICK…"></div>';
+    html += '<div class="field-row"><div class="field"><label for="fRelease">Release date</label><input id="fRelease" value="' + esc(t.releaseDate || "") + '" placeholder="Month Year"></div>' +
+      '<div class="field"><label for="fPurchase">Purchase date</label><input id="fPurchase" value="' + esc(t.purchaseDate || "") + '" placeholder="Dec 27, 2026"></div></div>';
+    html += '<div class="field"><label for="fWarranty">Warranty</label><input id="fWarranty" value="' + esc(t.warranty || "") + '"></div>';
+    html += '<div class="field"><label for="fKeySpecs">Key specs</label><input id="fKeySpecs" value="' + esc(t.keySpecs || "") + '"></div>';
     html += '<div class="field"><label>Photo</label><div class="photo-pick"><img id="fPhotoPrev" src="' + esc(t.photo || "assets/sharma-logo.png") + '" alt="">' +
       '<button type="button" class="btn" id="fPhotoBtn">Choose photo</button></div>' +
       '<input type="hidden" id="fPhoto" value="' + esc(t.photo || "") + '"></div>';
@@ -669,7 +743,14 @@
         url: ($("fUrl").value || "").trim(),
         condition: ($("fCond").value || "").trim(),
         notes: ($("fNotes").value || "").trim(),
-        photo: $("fPhoto").value || ""
+        photo: $("fPhoto").value || "",
+        motorType: ($("fMotor").value || "").trim(),
+        platform: ($("fPlatform").value || "").trim(),
+        series: ($("fSeries").value || "").trim(),
+        releaseDate: ($("fRelease").value || "").trim(),
+        purchaseDate: ($("fPurchase").value || "").trim(),
+        warranty: ($("fWarranty").value || "").trim(),
+        keySpecs: ($("fKeySpecs").value || "").trim()
       };
       if (patch.status !== "checked_out") {
         patch.holder = "";
@@ -913,7 +994,41 @@
         if (!have[key]) { state.tools.push(normalizeTool(clone(t))); added = true; }
       });
       try { localStorage.setItem(STORE_KEY + ".seedSeen", JSON.stringify(seen)); } catch (e) {}
-      if (added) save();
+      // Refresh catalog names (and category/photo if still the old catalog values)
+      // on seed tools this phone already has, without touching status, checkout, van, job, or notes.
+      var seedByKey = {};
+      (seed.tools || []).forEach(function (t) { seedByKey[t.tag || t.id] = t; });
+      var refreshed = false;
+      state.tools.forEach(function (t) {
+        var key = t.tag || t.id;
+        var src = seedByKey[key];
+        var prev = PREVIOUS_SEED_NAMES[key];
+        if (!src || !prev) return;
+        if (prev.indexOf(t.name) !== -1 && t.name !== src.name) {
+          t.name = src.name;
+          refreshed = true;
+        }
+        if ((!t.groupLabel || prev.indexOf(t.groupLabel) !== -1) && t.groupLabel !== src.groupLabel) {
+          t.groupLabel = src.groupLabel || src.name;
+          refreshed = true;
+        }
+      });
+      var specFields = ["motorType", "platform", "series", "releaseDate", "purchaseDate", "warranty", "keySpecs"];
+      state.tools.forEach(function (t) {
+        var src = seedByKey[t.tag || t.id];
+        if (!src) return;
+        specFields.forEach(function (f) {
+          if ((t[f] == null || t[f] === "") && src[f]) {
+            t[f] = src[f];
+            refreshed = true;
+          }
+        });
+        if (src.model === "48-22-8425" && Number(t.unitCount) === 2 && Number(src.unitCount) === 3) {
+          t.unitCount = 3;
+          refreshed = true;
+        }
+      });
+      if (added || refreshed) save();
     } else {
       state.tools = clone(seed.tools || []).map(normalizeTool);
       save();
