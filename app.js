@@ -1246,6 +1246,25 @@
           refreshed = true;
         }
       });
+      // One-time fill of the M12 cable stapler price (TT-018) when this phone still has it blank.
+      // A price someone typed is left alone, and a later blank stays blank after this runs once.
+      var priceFixKey = STORE_KEY + ".tt018Price292";
+      var priceFixed = false;
+      try { priceFixed = localStorage.getItem(priceFixKey) === "1"; } catch (e) { priceFixed = false; }
+      if (!priceFixed) {
+        state.tools.forEach(function (t) {
+          var key = t.tag || t.id;
+          if (key !== "TT-018") return;
+          var src = seedByKey[key];
+          if (!src || src.price == null || src.price === "") return;
+          if (t.price == null || t.price === "") {
+            t.price = src.price;
+            if ((!t.priceNote || t.priceNote === "") && src.priceNote) t.priceNote = src.priceNote;
+            refreshed = true;
+          }
+        });
+        try { localStorage.setItem(priceFixKey, "1"); } catch (e) {}
+      }
       if (added || refreshed) save();
     } else {
       state.tools = dropChargers(clone(seed.tools || []).map(normalizeTool));
