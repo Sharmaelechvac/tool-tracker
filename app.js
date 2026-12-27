@@ -778,9 +778,32 @@
     var saved = loadSaved();
     if (saved) {
       state.tools = saved.tools.map(normalizeTool);
+      // Add any seed tools this device has not seen yet (for example newly staged items),
+      // without touching tools already saved on the device.
+      var seen = null;
+      try { seen = JSON.parse(localStorage.getItem(STORE_KEY + ".seedSeen") || "null"); } catch (e) { seen = null; }
+      if (!seen) {
+        // Devices saved before this change already received TT-001 through TT-019.
+        seen = {};
+        for (var k = 1; k <= 19; k++) seen["TT-" + String(k).padStart(3, "0")] = true;
+      }
+      var have = {};
+      state.tools.forEach(function (t) { have[t.tag || t.id] = true; });
+      var added = false;
+      (seed.tools || []).forEach(function (t) {
+        var key = t.tag || t.id;
+        if (!key || seen[key]) return;
+        seen[key] = true;
+        if (!have[key]) { state.tools.push(normalizeTool(clone(t))); added = true; }
+      });
+      try { localStorage.setItem(STORE_KEY + ".seedSeen", JSON.stringify(seen)); } catch (e) {}
+      if (added) save();
     } else {
       state.tools = clone(seed.tools || []).map(normalizeTool);
       save();
+      var seenAll = {};
+      state.tools.forEach(function (t) { seenAll[t.tag || t.id] = true; });
+      try { localStorage.setItem(STORE_KEY + ".seedSeen", JSON.stringify(seenAll)); } catch (e) {}
     }
     applyTheme(currentTheme());
     bindChrome();
