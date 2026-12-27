@@ -5,6 +5,8 @@
   var THEME_KEY = "sharmaToolTracker.theme";
   var LAYOUT_KEY = "sharmaToolTracker.layout";
   var SORT_KEY = "sharmaToolTracker.sort";
+  var SYNC_URL = "https://sharma-tool-tracker-sync.sharma-crew.workers.dev/state";
+  var SYNC_META_KEY = "sharmaToolTracker.syncMeta.v1";
   // Retired seed tools: TT-011 contractor bag, TT-010 M18/M12 Multi-Voltage Charger.
   var RETIRED_SEED_IDS = ["TT-011", "TT-010"];
   var SORT_OPTIONS = [
@@ -71,8 +73,16 @@
     seed: null,
     layout: "list",
     sort: "default",
-    expanded: {}
+    expanded: {},
+    syncVersion: 0,
+    lastSyncedAt: "",
+    syncStatus: "syncing", // "synced" | "syncing" | "offline"
+    dirty: false,
+    deletedIds: {}
   };
+  var syncInFlight = false;
+  var pushQueued = false;
+  var lastPullAt = 0;
 
   var main = document.getElementById("main");
   var sheet = document.getElementById("sheet");
@@ -119,12 +129,47 @@
 
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
 
-  function save() {
-    localStorage.setItem(STORE_KEY, JSON.stringify({
-      version: 1,
-      savedAt: nowIso(),
-      tools: state.tools
-    }));
+  function loadSyncMeta() {
+    try {
+      var raw = localStorage.getItem(SYNC_META_KEY);
+      if (!raw) return null;
+      var m = JSON.parse(raw);
+      return m && typeof m === "object" ? m : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveSyncMeta() {
+    try {
+      localStorage.setItem(SYNC_META_KEY, JSON.stringify({
+        version: state.syncVersion || 0,
+        lastSyncedAt: state.lastSyncedAt || "",
+        dirty: !!state.dirty,
+        deletedIds: state.deletedIds || {}
+      }));
+    } catch (e) {}
+  }
+
+  function saveLocal() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        version: 1,
+        savedAt: nowIso(),
+        tools: state.tools
+      }));
+    } catch (e) {}
+    saveSyncMeta();
+  }
+
+  function save(opts) {
+    var localOnly = opts && opts.localOnly;
+    if (!localOnly) state.dirty = true;
+    saveLocal();
+    if (!localOnly) {
+      setSyncStatus("syncing");
+      schedulePush();
+    }
   }
 
   function loadSaved() {
@@ -139,6 +184,294 @@
     }
   }
 
+  function fmtSyncClock(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    return d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  }
+
+  function syncBarInnerHtml() {
+    var st = state.syncStatus || "syncing";
+    var text = "";
+    if (st === "syncing") {
+      text = "<strong>Live sync</strong> · Syncing…";
+    } else if (st === "offline") {
+      text = state.dirty
+        ? "<strong>Offline</strong> · Saved locally, will sync when back online"
+        : "<strong>Offline</strong> · Showing saved tools";
+    } else {
+      var clk = fmtSyncClock(state.lastSyncedAt);
+      text = "<strong>Live sync</strong> · Synced" + (clk ? " " + clk : "");
+    }
+    return '<div class="sync-bar-left"><span class="sync-dot" aria-hidden="true"></span><span class="sync-bar-text">' + text + '</span></div>' +
+      '<button type="button" class="sync-bar-btn" id="syncBarBtn">' + (st === "syncing" ? "Syncing…" : "Refresh") + "</button>";
+  }
+
+  function updateSyncUi() {
+    var btn = $("syncBtn");
+    if (btn) btn.classList.toggle("spinning", state.syncStatus === "syncing");
+    var bar = $("syncBar");
+    if (bar) {
+      bar.className = "sync-bar " + (state.syncStatus || "syncing");
+      bar.innerHTML = syncBarInnerHtml();
+      var barBtn = $("syncBarBtn");
+      if (barBtn) barBtn.addEventListener("click", function () { manualSync(); });
+    }
+    var setStatus = $("settingsSyncStatus");
+    if (setStatus) {
+      setStatus.textContent = state.syncStatus === "syncing" ? "Syncing…" : state.syncStatus === "offline" ? "Offline" : "Synced";
+    }
+    var setLast = $("settingsSyncLast");
+    if (setLast) {
+      setLast.textContent = state.lastSyncedAt ? fmtTime(state.lastSyncedAt) : "Not yet";
+    }
+  }
+
+  function setSyncStatus(st) {
+    state.syncStatus = st;
+    updateSyncUi();
+  }
+
+  function isSheetOpen() {
+    return sheet && !sheet.classList.contains("hidden");
+  }
+
+  function applySeedRefresh(tools) {
+    var list = dropChargers((tools || []).map(normalizeTool));
+    if (!state.seed) return list;
+    var seedByKey = {};
+    var seedByModel = {};
+    (state.seed.tools || []).forEach(function (t) {
+      seedByKey[t.tag || t.id] = t;
+      if (t.model && Array.isArray(t.stats) && t.stats.length && !seedByModel[t.model]) seedByModel[t.model] = t.stats;
+    });
+    var specFields = ["motorType", "platform", "series", "releaseDate", "purchaseDate", "warranty", "keySpecs"];
+    list.forEach(function (t) {
+      var key = t.tag || t.id;
+      var src = seedByKey[key];
+      var stats = src && Array.isArray(src.stats) && src.stats.length ? src.stats : (t.model ? seedByModel[t.model] : null);
+      if (stats && stats.length && (!Array.isArray(t.stats) || !t.stats.length)) {
+        t.stats = clone(stats);
+      }
+      if (!src) return;
+      specFields.forEach(function (f) {
+        if ((t[f] == null || t[f] === "") && src[f]) t[f] = src[f];
+      });
+    });
+    return list;
+  }
+
+  function mergeToolLists(localTools, remoteTools, localDeleted, remoteDeleted) {
+    var mergedDeleted = {};
+    var ld = localDeleted && typeof localDeleted === "object" ? localDeleted : {};
+    var rd = remoteDeleted && typeof remoteDeleted === "object" ? remoteDeleted : {};
+    Object.keys(ld).forEach(function (id) { mergedDeleted[id] = ld[id]; });
+    Object.keys(rd).forEach(function (id) {
+      if (!mergedDeleted[id] || String(rd[id]) > String(mergedDeleted[id])) mergedDeleted[id] = rd[id];
+    });
+
+    var localMap = {};
+    var remoteMap = {};
+    var allIds = {};
+    (localTools || []).forEach(function (t) {
+      var id = t.id || t.tag;
+      if (!id) return;
+      localMap[id] = normalizeTool(t);
+      allIds[id] = true;
+    });
+    (remoteTools || []).forEach(function (t) {
+      var id = t.id || t.tag;
+      if (!id) return;
+      remoteMap[id] = normalizeTool(t);
+      allIds[id] = true;
+    });
+
+    var merged = [];
+    Object.keys(allIds).forEach(function (id) {
+      var l = localMap[id];
+      var r = remoteMap[id];
+      var winner = null;
+      if (l && r) {
+        var lu = String(l.updatedAt || "");
+        var ru = String(r.updatedAt || "");
+        winner = lu > ru ? l : r;
+      } else {
+        winner = l || r;
+      }
+      if (!winner) return;
+      var delAt = String(mergedDeleted[id] || "");
+      var winAt = String(winner.updatedAt || "");
+      if (delAt && delAt >= winAt) return;
+      merged.push(winner);
+    });
+
+    merged.sort(byId);
+    return { tools: applySeedRefresh(merged), deletedIds: mergedDeleted };
+  }
+
+  function schedulePush() {
+    if (syncInFlight) {
+      pushQueued = true;
+      return;
+    }
+    pushSync(0);
+  }
+
+  function pushSync(attempt) {
+    if (syncInFlight && !attempt) {
+      pushQueued = true;
+      return Promise.resolve();
+    }
+    syncInFlight = true;
+    pushQueued = false;
+    setSyncStatus("syncing");
+    var payload = JSON.stringify({
+      baseVersion: state.syncVersion || 0,
+      tools: state.tools,
+      deletedIds: state.deletedIds || {}
+    });
+    return fetch(SYNC_URL, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: payload,
+      cache: "no-store"
+    })
+      .then(function (r) {
+        return r.json().then(function (data) { return { status: r.status, data: data }; });
+      })
+      .then(function (res) {
+        if (res.status === 200 && res.data && res.data.ok) {
+          state.syncVersion = Number(res.data.version) || (state.syncVersion + 1);
+          state.lastSyncedAt = res.data.updatedAt || nowIso();
+          state.dirty = false;
+          saveLocal();
+          setSyncStatus("synced");
+          syncInFlight = false;
+          if (pushQueued) schedulePush();
+          return true;
+        }
+        if (res.status === 409 && res.data && res.data.current && (attempt || 0) < 3) {
+          var cur = res.data.current;
+          var merged = mergeToolLists(state.tools, cur.tools, state.deletedIds, cur.deletedIds);
+          state.tools = merged.tools;
+          state.deletedIds = merged.deletedIds;
+          state.syncVersion = Number(cur.version) || state.syncVersion;
+          saveLocal();
+          if (!isSheetOpen()) render();
+          return pushSync((attempt || 0) + 1);
+        }
+        throw new Error("sync_push_failed");
+      })
+      .catch(function () {
+        syncInFlight = false;
+        setSyncStatus("offline");
+        return false;
+      });
+  }
+
+  function pullSync(opts) {
+    opts = opts || {};
+    var nowMs = Date.now();
+    if (!opts.manual && !opts.force && (nowMs - lastPullAt < 2500)) return Promise.resolve(false);
+    if (syncInFlight) return Promise.resolve(false);
+    lastPullAt = nowMs;
+    syncInFlight = true;
+    if (opts.manual) setSyncStatus("syncing");
+    return fetch(SYNC_URL, { method: "GET", cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("http_" + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        if (!data || !data.ok) throw new Error("bad_sync");
+        var remoteVer = Number(data.version) || 0;
+        var remoteTools = Array.isArray(data.tools) ? data.tools : null;
+        var remoteDeleted = data.deletedIds && typeof data.deletedIds === "object" ? data.deletedIds : {};
+
+        if (remoteVer === 0 || !remoteTools) {
+          syncInFlight = false;
+          state.syncVersion = 0;
+          state.dirty = true;
+          return pushSync(0);
+        }
+
+        if (state.dirty) {
+          var merged = mergeToolLists(state.tools, remoteTools, state.deletedIds, remoteDeleted);
+          state.tools = merged.tools;
+          state.deletedIds = merged.deletedIds;
+          state.syncVersion = remoteVer;
+          saveLocal();
+          syncInFlight = false;
+          if (!isSheetOpen()) render();
+          return pushSync(0);
+        }
+
+        var changed = remoteVer !== state.syncVersion || opts.force;
+        if (changed) {
+          state.tools = applySeedRefresh(remoteTools);
+          state.deletedIds = remoteDeleted;
+          state.syncVersion = remoteVer;
+          state.lastSyncedAt = data.updatedAt || nowIso();
+          saveLocal();
+          if (!isSheetOpen()) {
+            // If currently viewing a tool that was deleted on another phone, go back to list
+            if (state.view === "detail" && !findTool(state.detailId)) {
+              state.view = "tools";
+              state.detailId = null;
+            }
+            render();
+          }
+        } else {
+          state.lastSyncedAt = data.updatedAt || state.lastSyncedAt || nowIso();
+          saveSyncMeta();
+        }
+        syncInFlight = false;
+        setSyncStatus("synced");
+        if (pushQueued) schedulePush();
+        return true;
+      })
+      .catch(function () {
+        syncInFlight = false;
+        setSyncStatus("offline");
+        return false;
+      });
+  }
+
+  function manualSync() {
+    var p = state.dirty ? pushSync(0) : pullSync({ manual: true, force: true });
+    p.then(function (ok) {
+      if (ok) toast("Synced");
+      else toast("Offline — saved locally");
+    });
+  }
+
+  function initSyncLoops() {
+    setInterval(function () {
+      if (document.visibilityState !== "visible") return;
+      if (isSheetOpen()) return;
+      if (state.dirty) pushSync(0);
+      else pullSync({});
+    }, 30000);
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") {
+        if (state.dirty) pushSync(0);
+        else pullSync({});
+      }
+    });
+
+    window.addEventListener("focus", function () {
+      if (state.dirty) pushSync(0);
+      else pullSync({});
+    });
+
+    window.addEventListener("online", function () {
+      if (state.dirty) pushSync(0);
+      else pullSync({ force: true });
+    });
+  }
+
   function normalizeTool(t) {
     var out = Object.assign({
       id: "", tag: "", name: "", brand: "", model: "", category: "",
@@ -150,7 +483,8 @@
       holderType: "", holder: "", checkedOutAt: "",
       motorType: "", platform: "", series: "", releaseDate: "", purchaseDate: "", warranty: "", keySpecs: "",
       stats: [],
-      history: []
+      history: [],
+      updatedAt: ""
     }, t || {});
     if (!out.id) out.id = out.tag || nextTag();
     if (!out.tag) out.tag = out.id;
@@ -520,7 +854,8 @@
       ["maintenance", "Maintenance", c.maintenance],
       ["missing", "Missing", c.missing]
     ];
-    var html = '<div class="pills" role="tablist" aria-label="Filter by status">';
+    var html = '<div class="sync-bar ' + esc(state.syncStatus || "syncing") + '" id="syncBar">' + syncBarInnerHtml() + "</div>";
+    html += '<div class="pills" role="tablist" aria-label="Filter by status">';
     pills.forEach(function (p) {
       html += '<button class="pill' + (state.statusFilter === p[0] ? " active" : "") + '" data-status="' + p[0] + '" data-filter="' + p[0] + '">' +
         '<span class="n">' + p[2] + '</span><span class="l">' + p[1] + "</span></button>";
@@ -580,6 +915,8 @@
   }
 
   function bindTools() {
+    var sbb = $("syncBarBtn");
+    if (sbb) sbb.addEventListener("click", function () { manualSync(); });
     main.querySelectorAll("[data-filter]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var f = btn.getAttribute("data-filter");
@@ -778,6 +1115,7 @@
     t.holderType = "";
     t.checkedOutAt = "";
     pushHistory(t, "check_in", "Checked in to shop", was ? "Returned from " + was : "Returned to shop", "");
+    t.updatedAt = nowIso();
     save();
     render();
     toast("Checked in");
@@ -798,6 +1136,7 @@
       t.status = flag;
       pushHistory(t, "status", flag === "maintenance" ? "Marked maintenance" : "Marked missing / lost", "", "");
     }
+    t.updatedAt = nowIso();
     save();
     render();
   }
@@ -819,7 +1158,10 @@
     copy.unitNumber = siblings.length + 1;
     copy.unitCount = siblings.length + 1;
     copy.unitLabel = "Unit #" + copy.unitNumber;
-    siblings.forEach(function (s) { s.unitCount = copy.unitCount; });
+    var dupTs = nowIso();
+    siblings.forEach(function (s) { s.unitCount = copy.unitCount; s.updatedAt = dupTs; });
+    copy.updatedAt = dupTs;
+    delete state.deletedIds[copy.id];
     state.tools.push(copy);
     save();
     openDetail(copy.id);
@@ -831,6 +1173,7 @@
     if (!t) return;
     if (!window.confirm("Delete " + t.tag + " " + t.name + "? This cannot be undone.")) return;
     state.tools = state.tools.filter(function (x) { return x.id !== id; });
+    state.deletedIds[id] = nowIso();
     save();
     state.view = "tools";
     state.detailId = null;
@@ -885,6 +1228,7 @@
       tool.checkedOutAt = nowIso();
       var detail = (HOLDER_TYPES[ht] || "") + ": " + name;
       pushHistory(tool, moving ? "move" : "check_out", moving ? "Moved" : "Checked out", detail, note);
+      tool.updatedAt = nowIso();
       save();
       closeSheet();
       render();
@@ -996,8 +1340,10 @@
             id: tag, tag: tag,
             unitNumber: i, unitCount: qty, unitLabel: "Unit #" + i,
             groupLabel: name,
-            history: []
+            history: [],
+            updatedAt: nowIso()
           }));
+          delete state.deletedIds[item.id];
           state.tools.push(item);
           created.push(item);
         }
@@ -1009,6 +1355,7 @@
       } else {
         var live = findTool(id);
         Object.assign(live, patch);
+        live.updatedAt = nowIso();
         save();
         closeSheet();
         render();
@@ -1026,6 +1373,15 @@
       '<button type="button" data-theme-set="light"' + (theme === "light" ? ' class="active"' : "") + ">Light</button>" +
       '<button type="button" data-theme-set="dark"' + (theme === "dark" ? ' class="active"' : "") + ">Dark</button>" +
       "</div></div></div>";
+
+    html += '<div class="section-label">Live Sync</div><div class="settings-group">';
+    html += '<div class="set-row"><span>Shared sync</span><span class="hint" id="settingsSyncStatus">' +
+      (state.syncStatus === "syncing" ? "Syncing…" : state.syncStatus === "offline" ? "Offline" : "Synced") + "</span></div>";
+    html += '<div class="set-row"><span>Last synced</span><span class="hint" id="settingsSyncLast">' +
+      esc(state.lastSyncedAt ? fmtTime(state.lastSyncedAt) : "Not yet") + "</span></div>";
+    html += '<button class="set-row" id="settingsSyncNow"><span>Sync now</span><span class="chev">›</span></button>';
+    html += "</div>";
+    html += '<p class="note">Check-outs, returns, notes, and edits sync automatically across all crew phones. Works offline and syncs as soon as signal returns.</p>';
 
     html += '<div class="section-label">Backup</div><div class="settings-group">';
     html += '<button class="set-row" id="exportJson"><span>Export JSON backup</span><span class="chev">›</span></button>';
@@ -1046,6 +1402,7 @@
         renderSettings();
       });
     });
+    $("settingsSyncNow").addEventListener("click", manualSync);
     $("exportJson").addEventListener("click", exportJson);
     $("exportCsv").addEventListener("click", exportCsv);
     $("importJson").addEventListener("click", function () { $("importFile").click(); });
@@ -1098,7 +1455,10 @@
         var data = JSON.parse(reader.result);
         var tools = Array.isArray(data) ? data : data.tools;
         if (!Array.isArray(tools)) throw new Error("bad");
+        var impTs = nowIso();
         state.tools = dropChargers(tools.map(normalizeTool));
+        state.tools.forEach(function (t) { t.updatedAt = impTs; });
+        state.deletedIds = {};
         save();
         state.view = "tools";
         render();
@@ -1113,7 +1473,10 @@
   function resetSeed() {
     if (!state.seed) { toast("Starting inventory is not loaded"); return; }
     if (!window.confirm("Reset to the starting inventory? Current check-outs and edits will be replaced.")) return;
+    var rstTs = nowIso();
     state.tools = dropChargers(clone(state.seed.tools).map(normalizeTool));
+    state.tools.forEach(function (t) { t.updatedAt = rstTs; });
+    state.deletedIds = {};
     save();
     state.view = "tools";
     state.statusFilter = "all";
@@ -1162,6 +1525,8 @@
       state.detailId = null;
       render();
     });
+    var sb = $("syncBtn");
+    if (sb) sb.addEventListener("click", manualSync);
     $("addBtn").addEventListener("click", function () { openEditor(null, true); });
     $("tabTools").addEventListener("click", function () {
       state.view = "tools";
@@ -1205,7 +1570,7 @@
       // plus any other charger), without touching anything else saved on the phone.
       var beforeRetire = state.tools.length;
       state.tools = dropChargers(state.tools);
-      if (state.tools.length !== beforeRetire) save();
+      if (state.tools.length !== beforeRetire) save({ localOnly: true });
       // Add any seed tools this device has not seen yet (for example newly staged items),
       // without touching tools already saved on the device.
       var seen = null;
@@ -1289,17 +1654,40 @@
         });
         try { localStorage.setItem(priceFixKey, "1"); } catch (e) {}
       }
-      if (added || refreshed) save();
+      if (added || refreshed) save({ localOnly: true });
     } else {
       state.tools = dropChargers(clone(seed.tools || []).map(normalizeTool));
-      save();
+      save({ localOnly: true });
       var seenAll = {};
       state.tools.forEach(function (t) { seenAll[t.tag || t.id] = true; });
       try { localStorage.setItem(STORE_KEY + ".seedSeen", JSON.stringify(seenAll)); } catch (e) {}
     }
+    var meta = loadSyncMeta();
+    if (meta) {
+      state.syncVersion = Number(meta.version) || 0;
+      state.lastSyncedAt = meta.lastSyncedAt || "";
+      state.dirty = !!meta.dirty;
+      state.deletedIds = meta.deletedIds && typeof meta.deletedIds === "object" ? meta.deletedIds : {};
+    } else if (saved) {
+      // Preserve any real pre-sync check-outs/history on an existing phone
+      var hadPreSyncActivity = false;
+      var fallbackTs = saved.savedAt || nowIso();
+      state.tools.forEach(function (t) {
+        if (t.status !== "available" || (t.history && t.history.length > 0)) {
+          t.updatedAt = t.updatedAt || fallbackTs;
+          hadPreSyncActivity = true;
+        }
+      });
+      if (hadPreSyncActivity) {
+        state.dirty = true;
+        saveLocal();
+      }
+    }
     applyTheme(currentTheme());
     bindChrome();
     render();
+    initSyncLoops();
+    pullSync({ force: true });
   }
 
   fetch("tools-seed.json", { cache: "no-store" })
