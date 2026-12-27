@@ -3,6 +3,8 @@
 
   var STORE_KEY = "sharmaToolTracker.v2";
   var THEME_KEY = "sharmaToolTracker.theme";
+  var LAYOUT_KEY = "sharmaToolTracker.layout";
+  var RETIRED_SEED_IDS = ["TT-011"];
   var STATUSES = {
     available: "Available",
     checked_out: "Checked Out",
@@ -18,7 +20,9 @@
     query: "",
     statusFilter: "all",
     categoryFilter: "all",
-    seed: null
+    seed: null,
+    layout: "list",
+    expanded: {}
   };
 
   var main = document.getElementById("main");
@@ -184,6 +188,83 @@
     return bits.join(" · ");
   }
 
+  function currentLayout() {
+    return state.layout === "grid" || state.layout === "grouped" ? state.layout : "list";
+  }
+
+  function loadLayout() {
+    try {
+      var v = localStorage.getItem(LAYOUT_KEY);
+      state.layout = (v === "grid" || v === "grouped") ? v : "list";
+    } catch (e) { state.layout = "list"; }
+  }
+
+  function layoutSwitcher() {
+    var cur = currentLayout();
+    var opts = [["list", "List"], ["grid", "Grid"], ["grouped", "Grouped"]];
+    var html = '<div class="view-seg" role="tablist" aria-label="View">';
+    opts.forEach(function (o) {
+      html += '<button class="view-seg-btn' + (cur === o[0] ? " active" : "") + '" role="tab" aria-selected="' + (cur === o[0]) + '" data-layout="' + o[0] + '">' + o[1] + "</button>";
+    });
+    return html + "</div>";
+  }
+
+  function gridHtml(list) {
+    var html = '<section class="tool-grid">';
+    list.forEach(function (t) {
+      html += '<button class="gcard" data-open="' + esc(t.id) + '">' +
+        '<div class="gphoto"><img src="' + esc(photoSrc(t)) + '" alt="" loading="lazy"></div>' +
+        '<div class="gname">' + esc(t.name) + "</div>" +
+        '<div class="gfoot"><span class="gmeta">' + esc(t.tag) + (t.unitCount > 1 ? " · " + esc(t.unitLabel) : "") + "</span>" +
+        '<span class="badge ' + esc(t.status) + '">' + esc(STATUSES[t.status]) + "</span></div>" +
+        "</button>";
+    });
+    return html + "</section>";
+  }
+
+  function groupKey(t) {
+    return (t.brand || "") + "|" + (t.model || "") + "|" + (t.groupLabel || t.name || "");
+  }
+
+  function groupedHtml(list) {
+    var order = [];
+    var groups = {};
+    list.forEach(function (t) {
+      var k = groupKey(t);
+      if (!groups[k]) { groups[k] = []; order.push(k); }
+      groups[k].push(t);
+    });
+    var html = '<section class="tool-groups">';
+    order.forEach(function (k, i) {
+      var items = groups[k];
+      var first = items[0];
+      var open = !!state.expanded[k] || !!state.query.trim();
+      var avail = items.filter(function (t) { return t.status === "available"; }).length;
+      var gid = "grp" + i;
+      html += '<div class="group' + (open ? " open" : "") + '">' +
+        '<button class="group-head" data-group="' + esc(k) + '" aria-expanded="' + open + '" aria-controls="' + gid + '">' +
+        '<img class="thumb" src="' + esc(photoSrc(first)) + '" alt="">' +
+        '<div class="row-main"><div class="row-title">' + esc(first.groupLabel || first.name) + "</div>" +
+        '<div class="row-meta">' + esc([first.brand, first.model ? "Model " + first.model : ""].filter(Boolean).join(" · ")) + "</div>" +
+        '<div class="row-meta">' + avail + " of " + items.length + " available</div></div>" +
+        '<div class="row-side"><span class="count-badge">' + items.length + (items.length === 1 ? " unit" : " units") + '</span><span class="chev group-chev">›</span></div>' +
+        "</button>";
+      if (open) {
+        html += '<div class="group-units" id="' + gid + '">';
+        items.forEach(function (t) {
+          html += '<button class="row unit-row" data-open="' + esc(t.id) + '">' +
+            '<div class="row-main"><div class="row-title unit-title">' + esc(t.tag) + (t.unitLabel ? " · " + esc(t.unitLabel) : "") + "</div>" +
+            '<div class="row-meta">' + esc(holderText(t)) + "</div></div>" +
+            '<div class="row-side"><span class="badge ' + esc(t.status) + '">' + esc(STATUSES[t.status]) + '</span><span class="chev">›</span></div>' +
+            "</button>";
+        });
+        html += "</div>";
+      }
+      html += "</div>";
+    });
+    return html + "</section>";
+  }
+
   function renderTools() {
     var c = counts();
     var pills = [
@@ -214,10 +295,24 @@
     });
     html += "</div>";
 
+    html += layoutSwitcher();
+
     var list = filteredTools();
     if (!list.length) {
       html += '<div class="empty">No tools match this search.</div>';
       main.innerHTML = html;
+      bindTools();
+      return;
+    }
+
+    var layout = currentLayout();
+    if (layout === "grid") {
+      main.innerHTML = html + gridHtml(list);
+      bindTools();
+      return;
+    }
+    if (layout === "grouped") {
+      main.innerHTML = html + groupedHtml(list);
       bindTools();
       return;
     }
@@ -255,6 +350,20 @@
     });
     main.querySelectorAll("[data-open]").forEach(function (btn) {
       btn.addEventListener("click", function () { openDetail(btn.getAttribute("data-open")); });
+    });
+    main.querySelectorAll("[data-layout]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.layout = btn.getAttribute("data-layout");
+        try { localStorage.setItem(LAYOUT_KEY, state.layout); } catch (e) {}
+        renderTools();
+      });
+    });
+    main.querySelectorAll("[data-group]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var k = btn.getAttribute("data-group");
+        state.expanded[k] = !state.expanded[k];
+        renderTools();
+      });
     });
     var search = $("searchInput");
     if (search) {
@@ -775,9 +884,16 @@
 
   function start(seed) {
     state.seed = seed;
+    loadLayout();
     var saved = loadSaved();
     if (saved) {
       state.tools = saved.tools.map(normalizeTool);
+      // Drop retired seed tools (for example the removed contractor bag, TT-011).
+      var beforeRetire = state.tools.length;
+      state.tools = state.tools.filter(function (t) {
+        return RETIRED_SEED_IDS.indexOf(t.tag || t.id) === -1 && RETIRED_SEED_IDS.indexOf(t.id) === -1;
+      });
+      if (state.tools.length !== beforeRetire) save();
       // Add any seed tools this device has not seen yet (for example newly staged items),
       // without touching tools already saved on the device.
       var seen = null;

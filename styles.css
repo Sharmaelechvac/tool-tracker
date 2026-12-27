@@ -75,6 +75,14 @@ img { display: block; max-width: 100%; }
 .brand-logo { height: 34px; width: auto; max-width: 150px; object-fit: contain; }
 html[data-theme="dark"] .brand-logo { background: #fff; border-radius: 8px; padding: 3px 6px; height: 38px; }
 .brand-text { min-width: 0; }
+.milwaukee-badge {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 62px; height: 36px; margin-left: 2px;
+  background: #fff; border-radius: 9px; overflow: hidden;
+  box-shadow: 0 0 0 .5px rgba(0,0,0,.10);
+}
+.milwaukee-badge img { width: 54px; height: auto; object-fit: contain; }
+html[data-theme="dark"] .milwaukee-badge { box-shadow: 0 0 0 .5px rgba(255,255,255,.18); }
 .brand-title { font-size: 17px; font-weight: 700; letter-spacing: -.2px; line-height: 21px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand-sub { font-size: 12px; color: var(--label-2); line-height: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .icon-btn {
@@ -268,3 +276,59 @@ html[data-theme="dark"] .seg button.active { background: #636366; }
 }
 .note { font-size: 13px; color: var(--label-2); line-height: 18px; margin: 0 4px 12px; }
 .danger-text { color: var(--red); }
+
+/* View switcher: List / Grid / Grouped */
+.view-seg {
+  display: flex; gap: 2px; padding: 2px; margin: 0 0 12px;
+  background: var(--fill); border-radius: 9px;
+}
+.view-seg-btn {
+  flex: 1; border: 0; background: transparent; color: var(--label);
+  font-size: 13px; font-weight: 600; padding: 7px 0; border-radius: 7px;
+  transition: background .15s ease;
+}
+.view-seg-btn.active {
+  background: var(--bg-elev); color: var(--label);
+  box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 0 0 .5px rgba(0,0,0,.04);
+}
+html[data-theme="dark"] .view-seg-btn.active { background: #636366; color: #fff; }
+
+/* Grid */
+.tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.gcard {
+  border: 0; text-align: left; padding: 0 0 10px; overflow: hidden;
+  background: var(--bg-elev); border-radius: 14px; color: var(--label);
+  box-shadow: 0 0 0 .5px var(--sep);
+  display: flex; flex-direction: column;
+}
+.gcard:active { transform: scale(.98); }
+.gphoto { position: relative; background: #fff; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
+.gphoto img { width: 100%; height: 100%; object-fit: contain; }
+.gfoot { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 10px 0; }
+.gfoot .badge { flex: none; font-size: 11px; }
+.gmeta { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gname {
+  font-size: 14px; font-weight: 600; line-height: 18px; padding: 8px 10px 0;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.gmeta { font-size: 12px; color: var(--label-2); }
+
+/* Grouped */
+.tool-groups { display: flex; flex-direction: column; gap: 10px; }
+.group { background: var(--bg-elev); border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 .5px var(--sep); }
+.group-head {
+  width: 100%; border: 0; background: transparent; color: var(--label);
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; text-align: left;
+}
+.group-head:active { background: var(--fill); }
+.group-head .row-title { white-space: normal; }
+.count-badge {
+  font-size: 12px; font-weight: 600; color: var(--navy); background: var(--fill);
+  padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+}
+html[data-theme="dark"] .count-badge { color: #fff; }
+.group-chev { transition: transform .18s ease; display: inline-block; }
+.group.open .group-chev { transform: rotate(90deg); }
+.group-units { border-top: .5px solid var(--sep); }
+.unit-row { padding-left: 22px; }
+.unit-title { font-size: 15px; }
