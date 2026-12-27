@@ -1,0 +1,796 @@
+(function () {
+  "use strict";
+
+  var STORE_KEY = "sharmaToolTracker.v2";
+  var THEME_KEY = "sharmaToolTracker.theme";
+  var STATUSES = {
+    available: "Available",
+    checked_out: "Checked Out",
+    maintenance: "Maintenance",
+    missing: "Missing"
+  };
+  var HOLDER_TYPES = { crew: "Crew Member", van: "Van / Truck", job: "Job Site" };
+
+  var state = {
+    tools: [],
+    view: "tools",
+    detailId: null,
+    query: "",
+    statusFilter: "all",
+    categoryFilter: "all",
+    seed: null
+  };
+
+  var main = document.getElementById("main");
+  var sheet = document.getElementById("sheet");
+  var backdrop = document.getElementById("sheetBackdrop");
+  var sheetBody = document.getElementById("sheetBody");
+  var sheetTitle = document.getElementById("sheetTitle");
+  var sheetDone = document.getElementById("sheetDone");
+  var sheetCancel = document.getElementById("sheetCancel");
+  var toastEl = document.getElementById("toast");
+  var sheetAction = null;
+  var toastTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function money(n) {
+    if (n == null || n === "" || isNaN(Number(n))) return "";
+    return "$" + Number(n).toFixed(2);
+  }
+
+  function nowIso() { return new Date().toISOString(); }
+
+  function fmtTime(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    return d.toLocaleString("en-US", {
+      month: "short", day: "numeric", year: "numeric",
+      hour: "numeric", minute: "2-digit"
+    });
+  }
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.add("hidden"); }, 2200);
+  }
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  function save() {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      version: 1,
+      savedAt: nowIso(),
+      tools: state.tools
+    }));
+  }
+
+  function loadSaved() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      if (!data || !Array.isArray(data.tools)) return null;
+      return data;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function normalizeTool(t) {
+    var out = Object.assign({
+      id: "", tag: "", name: "", brand: "", model: "", category: "",
+      unitNumber: 1, unitCount: 1, unitLabel: "Unit #1",
+      groupLabel: "",
+      serial: "", price: null, priceNote: "",
+      vendor: "", vendorItem: "", url: "", photo: "",
+      status: "available", condition: "", notes: "",
+      holderType: "", holder: "", checkedOutAt: "",
+      history: []
+    }, t || {});
+    if (!out.id) out.id = out.tag || nextTag();
+    if (!out.tag) out.tag = out.id;
+    if (!Array.isArray(out.history)) out.history = [];
+    if (!STATUSES[out.status]) out.status = "available";
+    return out;
+  }
+
+  function nextTag() {
+    var max = 0;
+    state.tools.forEach(function (t) {
+      var m = String(t.tag || t.id || "").match(/(\d+)$/);
+      if (m) max = Math.max(max, parseInt(m[1], 10));
+    });
+    return "TT-" + String(max + 1).padStart(3, "0");
+  }
+
+  function applyTheme(theme) {
+    var dark = theme === "dark";
+    if (dark) document.documentElement.setAttribute("data-theme", "dark");
+    else document.documentElement.removeAttribute("data-theme");
+    try { localStorage.setItem(THEME_KEY, dark ? "dark" : "light"); } catch (e) {}
+    var meta = $("themeColor");
+    if (meta) meta.setAttribute("content", dark ? "#000000" : "#F2F2F7");
+  }
+
+  function currentTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+
+  function findTool(id) {
+    for (var i = 0; i < state.tools.length; i++) if (state.tools[i].id === id) return state.tools[i];
+    return null;
+  }
+
+  function counts() {
+    var c = { all: state.tools.length, available: 0, checked_out: 0, maintenance: 0, missing: 0 };
+    state.tools.forEach(function (t) { if (c[t.status] != null) c[t.status]++; });
+    return c;
+  }
+
+  function holderText(t) {
+    if (t.status === "checked_out" && t.holder) {
+      var kind = HOLDER_TYPES[t.holderType] || "With";
+      return kind + ": " + t.holder;
+    }
+    if (t.status === "maintenance") return "In the shop for maintenance";
+    if (t.status === "missing") return "Missing / lost";
+    return "At the shop";
+  }
+
+  function matchesQuery(t, q) {
+    if (!q) return true;
+    var hay = [
+      t.name, t.brand, t.model, t.serial, t.tag, t.unitLabel, t.category,
+      t.holder, t.groupLabel, t.vendor, t.notes, t.condition,
+      HOLDER_TYPES[t.holderType] || ""
+    ].join(" ").toLowerCase();
+    return q.split(/\s+/).every(function (part) { return hay.indexOf(part) !== -1; });
+  }
+
+  function filteredTools() {
+    var q = state.query.trim().toLowerCase();
+    return state.tools.filter(function (t) {
+      if (state.statusFilter !== "all" && t.status !== state.statusFilter) return false;
+      if (state.categoryFilter !== "all" && t.category !== state.categoryFilter) return false;
+      return matchesQuery(t, q);
+    });
+  }
+
+  function categories() {
+    var set = {};
+    state.tools.forEach(function (t) { if (t.category) set[t.category] = true; });
+    return Object.keys(set).sort();
+  }
+
+  function photoSrc(t) {
+    return t.photo || "assets/sharma-logo.png";
+  }
+
+  function unitLine(t) {
+    var bits = [t.tag];
+    if (t.unitCount > 1 || (t.unitLabel && t.unitLabel !== "Unit #1")) bits.push(t.unitLabel);
+    else if (t.unitLabel) bits.push(t.unitLabel);
+    if (t.model) bits.push("Model " + t.model);
+    return bits.join(" · ");
+  }
+
+  function renderTools() {
+    var c = counts();
+    var pills = [
+      ["all", "Total", c.all],
+      ["available", "Available", c.available],
+      ["checked_out", "Checked Out", c.checked_out],
+      ["maintenance", "Maintenance", c.maintenance],
+      ["missing", "Missing", c.missing]
+    ];
+    var html = '<div class="pills" role="tablist" aria-label="Filter by status">';
+    pills.forEach(function (p) {
+      html += '<button class="pill' + (state.statusFilter === p[0] ? " active" : "") + '" data-status="' + p[0] + '" data-filter="' + p[0] + '">' +
+        '<span class="n">' + p[2] + '</span><span class="l">' + p[1] + "</span></button>";
+    });
+    html += "</div>";
+
+    html += '<div class="search-wrap">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+      '<input class="search" id="searchInput" type="search" placeholder="Search tools, serial, crew, van, job" value="' + esc(state.query) + '" autocomplete="off" enterkeyhint="search">' +
+      (state.query ? '<button class="clear-search" id="clearSearch" aria-label="Clear search">×</button>' : "") +
+      "</div>";
+
+    var cats = categories();
+    html += '<div class="chips" id="catChips">';
+    html += '<button class="chip' + (state.categoryFilter === "all" ? " active" : "") + '" data-cat="all">All categories</button>';
+    cats.forEach(function (cat) {
+      html += '<button class="chip' + (state.categoryFilter === cat ? " active" : "") + '" data-cat="' + esc(cat) + '">' + esc(cat) + "</button>";
+    });
+    html += "</div>";
+
+    var list = filteredTools();
+    if (!list.length) {
+      html += '<div class="empty">No tools match this search.</div>';
+      main.innerHTML = html;
+      bindTools();
+      return;
+    }
+
+    html += '<section class="tool-list">';
+    list.forEach(function (t) {
+      html += '<button class="row" data-open="' + esc(t.id) + '">' +
+        '<img class="thumb" src="' + esc(photoSrc(t)) + '" alt="">' +
+        '<div class="row-main"><div class="row-title">' + esc(t.name) + "</div>" +
+        '<div class="row-meta">' + esc(unitLine(t)) + "</div>" +
+        '<div class="row-meta">' + esc(holderText(t)) + "</div></div>" +
+        '<div class="row-side"><span class="badge ' + esc(t.status) + '">' + esc(STATUSES[t.status]) + '</span><span class="chev">›</span></div>' +
+        "</button>";
+    });
+    html += "</section>";
+
+    main.innerHTML = html;
+    bindTools();
+  }
+
+  function bindTools() {
+    main.querySelectorAll("[data-filter]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var f = btn.getAttribute("data-filter");
+        state.statusFilter = state.statusFilter === f ? "all" : f;
+        if (f === "all") state.statusFilter = "all";
+        render();
+      });
+    });
+    main.querySelectorAll("[data-cat]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.categoryFilter = btn.getAttribute("data-cat");
+        render();
+      });
+    });
+    main.querySelectorAll("[data-open]").forEach(function (btn) {
+      btn.addEventListener("click", function () { openDetail(btn.getAttribute("data-open")); });
+    });
+    var search = $("searchInput");
+    if (search) {
+      search.addEventListener("input", function () {
+        state.query = search.value;
+        var pos = search.selectionStart;
+        renderTools();
+        var again = $("searchInput");
+        if (again) {
+          again.focus();
+          try { again.setSelectionRange(pos, pos); } catch (e) {}
+        }
+      });
+    }
+    var clear = $("clearSearch");
+    if (clear) clear.addEventListener("click", function () { state.query = ""; render(); });
+  }
+
+  function openDetail(id) {
+    state.view = "detail";
+    state.detailId = id;
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function renderDetail() {
+    var t = findTool(state.detailId);
+    if (!t) { state.view = "tools"; renderTools(); return; }
+    var html = '<div class="detail-hero">' +
+      '<img src="' + esc(photoSrc(t)) + '" alt="">' +
+      '<div><div class="detail-name">' + esc(t.name) + "</div>" +
+      '<div class="detail-sub">' + esc(t.brand || "") + (t.model ? " · Model " + esc(t.model) : "") + "</div>" +
+      '<div class="detail-sub">' + esc(t.tag) + " · " + esc(t.unitLabel || "") + "</div>" +
+      '<div style="margin-top:8px"><span class="badge ' + esc(t.status) + '">' + esc(STATUSES[t.status]) + "</span></div></div></div>";
+
+    html += '<div class="actions">';
+    if (t.status === "checked_out") {
+      html += '<button class="btn good" id="checkInBtn">Check In</button>';
+      html += '<button class="btn" id="moveBtn">Move</button>';
+    } else {
+      html += '<button class="btn primary" id="checkOutBtn">Check Out</button>';
+      html += '<button class="btn" id="editBtn">Edit</button>';
+    }
+    html += "</div>";
+    if (t.status === "checked_out") {
+      html += '<button class="btn block" id="editBtn" style="margin-bottom:12px">Edit</button>';
+    }
+
+    html += '<div class="list">';
+    html += kv("Where it is", holderText(t));
+    if (t.checkedOutAt) html += kv("Checked out", fmtTime(t.checkedOutAt));
+    html += kv("Serial number", t.serial || "Not entered");
+    html += kv("Category", t.category || "—");
+    if (t.price != null && t.price !== "") html += kv("Purchase price", money(t.price));
+    if (t.priceNote) html += kv("Price note", t.priceNote);
+    if (t.url) html += '<div class="kv"><span class="k">Product link</span><span class="v"><a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.vendor || "Open link") + "</a></span></div>";
+    html += kv("Condition", t.condition || "Not entered");
+    html += kv("Notes", t.notes || "—");
+    html += "</div>";
+
+    html += '<div class="actions">' +
+      '<button class="btn" id="dupBtn">Duplicate</button>' +
+      '<button class="btn danger" id="delBtn">Delete</button>' +
+      "</div>";
+
+    html += '<div class="section-label">History</div>';
+    html += '<div class="history">';
+    var hist = (t.history || []).slice().reverse();
+    if (!hist.length) html += '<div class="h-item"><div class="h-note">No check-out or check-in yet.</div></div>';
+    hist.forEach(function (h) {
+      html += '<div class="h-item"><div class="h-top"><span>' + esc(h.label || h.action) + '</span><span class="h-time">' + esc(fmtTime(h.at)) + "</span></div>";
+      if (h.detail) html += '<div class="h-note">' + esc(h.detail) + "</div>";
+      if (h.note) html += '<div class="h-note">Note: ' + esc(h.note) + "</div>";
+      html += "</div>";
+    });
+    html += "</div>";
+
+    html += '<div class="section-label">Status</div><div class="list">';
+    html += '<button class="set-row" id="maintBtn"><span>' + (t.status === "maintenance" ? "Mark available" : "Mark maintenance") + '</span><span class="chev">›</span></button>';
+    html += '<button class="set-row" id="missBtn"><span>' + (t.status === "missing" ? "Mark found / available" : "Mark missing / lost") + '</span><span class="chev">›</span></button>';
+    html += "</div>";
+
+    main.innerHTML = html;
+
+    var co = $("checkOutBtn");
+    if (co) co.addEventListener("click", function () { openCheckout(t.id, false); });
+    var mv = $("moveBtn");
+    if (mv) mv.addEventListener("click", function () { openCheckout(t.id, true); });
+    var ci = $("checkInBtn");
+    if (ci) ci.addEventListener("click", function () { checkIn(t.id); });
+    var ed = $("editBtn");
+    if (ed) ed.addEventListener("click", function () { openEditor(t.id, false); });
+    $("dupBtn").addEventListener("click", function () { duplicateTool(t.id); });
+    $("delBtn").addEventListener("click", function () { deleteTool(t.id); });
+    $("maintBtn").addEventListener("click", function () { toggleFlag(t.id, "maintenance"); });
+    $("missBtn").addEventListener("click", function () { toggleFlag(t.id, "missing"); });
+  }
+
+  function kv(k, v) {
+    return '<div class="kv"><span class="k">' + esc(k) + '</span><span class="v">' + esc(v) + "</span></div>";
+  }
+
+  function pushHistory(t, action, label, detail, note) {
+    t.history = t.history || [];
+    t.history.push({ at: nowIso(), action: action, label: label, detail: detail || "", note: note || "" });
+  }
+
+  function checkIn(id) {
+    var t = findTool(id);
+    if (!t) return;
+    var was = t.holder ? ((HOLDER_TYPES[t.holderType] || "") + " " + t.holder).trim() : "";
+    t.status = "available";
+    t.holder = "";
+    t.holderType = "";
+    t.checkedOutAt = "";
+    pushHistory(t, "check_in", "Checked in to shop", was ? "Returned from " + was : "Returned to shop", "");
+    save();
+    render();
+    toast("Checked in");
+  }
+
+  function toggleFlag(id, flag) {
+    var t = findTool(id);
+    if (!t) return;
+    if (t.status === flag) {
+      t.status = "available";
+      pushHistory(t, "status", "Marked available", "", "");
+    } else {
+      if (t.status === "checked_out") {
+        t.holder = "";
+        t.holderType = "";
+        t.checkedOutAt = "";
+      }
+      t.status = flag;
+      pushHistory(t, "status", flag === "maintenance" ? "Marked maintenance" : "Marked missing / lost", "", "");
+    }
+    save();
+    render();
+  }
+
+  function duplicateTool(id) {
+    var t = findTool(id);
+    if (!t) return;
+    var copy = clone(t);
+    var tag = nextTag();
+    copy.id = tag;
+    copy.tag = tag;
+    copy.serial = "";
+    copy.status = "available";
+    copy.holder = "";
+    copy.holderType = "";
+    copy.checkedOutAt = "";
+    copy.history = [];
+    var siblings = state.tools.filter(function (x) { return x.name === t.name && x.model === t.model; });
+    copy.unitNumber = siblings.length + 1;
+    copy.unitCount = siblings.length + 1;
+    copy.unitLabel = "Unit #" + copy.unitNumber;
+    siblings.forEach(function (s) { s.unitCount = copy.unitCount; });
+    state.tools.push(copy);
+    save();
+    openDetail(copy.id);
+    toast("Copied as " + tag);
+  }
+
+  function deleteTool(id) {
+    var t = findTool(id);
+    if (!t) return;
+    if (!window.confirm("Delete " + t.tag + " " + t.name + "? This cannot be undone.")) return;
+    state.tools = state.tools.filter(function (x) { return x.id !== id; });
+    save();
+    state.view = "tools";
+    state.detailId = null;
+    render();
+    toast("Deleted");
+  }
+
+  function openSheet(title, bodyHtml, doneLabel, onDone) {
+    sheetTitle.textContent = title;
+    sheetBody.innerHTML = bodyHtml;
+    sheetDone.textContent = doneLabel || "Done";
+    sheetAction = onDone || null;
+    sheetDone.style.visibility = onDone ? "visible" : "hidden";
+    sheet.classList.remove("hidden");
+    backdrop.classList.remove("hidden");
+  }
+
+  function closeSheet() {
+    sheet.classList.add("hidden");
+    backdrop.classList.add("hidden");
+    sheetAction = null;
+  }
+
+  function openCheckout(id, moving) {
+    var t = findTool(id);
+    if (!t) return;
+    var type = t.holderType || "crew";
+    var html = '<p class="note">' + esc(t.tag) + " · " + esc(t.name) + " · " + esc(t.unitLabel || "") + "</p>";
+    html += '<div class="choice" id="holderChoice">' +
+      '<button type="button" data-ht="crew"' + (type === "crew" ? ' class="active"' : "") + ">Crew Member</button>" +
+      '<button type="button" data-ht="van"' + (type === "van" ? ' class="active"' : "") + ">Van / Truck</button>" +
+      '<button type="button" data-ht="job"' + (type === "job" ? ' class="active"' : "") + ">Job Site</button>" +
+      "</div>";
+    html += '<div class="field"><label for="holderName" id="holderLabel">Crew member name</label>' +
+      '<input id="holderName" type="text" autocomplete="off" placeholder="Name" value="' + esc(moving ? (t.holder || "") : "") + '"></div>';
+    html += '<div class="field"><label for="checkoutNote">Note (optional)</label>' +
+      '<textarea id="checkoutNote" placeholder="Optional note"></textarea></div>';
+    openSheet(moving ? "Move Tool" : "Check Out", html, moving ? "Move" : "Check Out", function () {
+      var active = sheetBody.querySelector("#holderChoice button.active");
+      var ht = active ? active.getAttribute("data-ht") : "crew";
+      var name = ($("holderName").value || "").trim();
+      var note = ($("checkoutNote").value || "").trim();
+      if (!name) {
+        toast("Enter a name");
+        $("holderName").focus();
+        return;
+      }
+      var tool = findTool(id);
+      tool.status = "checked_out";
+      tool.holderType = ht;
+      tool.holder = name;
+      tool.checkedOutAt = nowIso();
+      var detail = (HOLDER_TYPES[ht] || "") + ": " + name;
+      pushHistory(tool, moving ? "move" : "check_out", moving ? "Moved" : "Checked out", detail, note);
+      save();
+      closeSheet();
+      render();
+      toast(moving ? "Moved" : "Checked out");
+    });
+    sheetBody.querySelectorAll("#holderChoice button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        sheetBody.querySelectorAll("#holderChoice button").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        var ht = btn.getAttribute("data-ht");
+        $("holderLabel").textContent = ht === "van" ? "Van / truck" : ht === "job" ? "Job site" : "Crew member name";
+      });
+    });
+    setTimeout(function () { var el = $("holderName"); if (el) el.focus(); }, 50);
+  }
+
+  function compressImage(file, cb) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var max = 900;
+        var w = img.width, h = img.height;
+        var scale = Math.min(1, max / Math.max(w, h));
+        var cw = Math.round(w * scale), ch = Math.round(h * scale);
+        var canvas = document.createElement("canvas");
+        canvas.width = cw; canvas.height = ch;
+        var ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.drawImage(img, 0, 0, cw, ch);
+        cb(canvas.toDataURL("image/jpeg", 0.82));
+      };
+      img.onerror = function () { toast("Could not read that photo"); };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function openEditor(id, isNew) {
+    var t = isNew ? normalizeTool({ id: nextTag(), tag: "" }) : clone(findTool(id));
+    if (isNew) t.tag = t.id;
+    var html = "";
+    html += '<div class="field"><label for="fName">Tool name</label><input id="fName" value="' + esc(t.name) + '" placeholder="Tool name"></div>';
+    html += '<div class="field-row"><div class="field"><label for="fBrand">Brand</label><input id="fBrand" value="' + esc(t.brand) + '"></div>' +
+      '<div class="field"><label for="fModel">Model</label><input id="fModel" value="' + esc(t.model) + '"></div></div>';
+    html += '<div class="field-row"><div class="field"><label for="fCat">Category</label><input id="fCat" value="' + esc(t.category) + '" placeholder="Category"></div>' +
+      '<div class="field"><label for="fSerial">Serial number</label><input id="fSerial" value="' + esc(t.serial) + '"></div></div>';
+    html += '<div class="field-row"><div class="field"><label for="fPrice">Purchase price</label><input id="fPrice" inputmode="decimal" value="' + esc(t.price == null ? "" : t.price) + '"></div>' +
+      '<div class="field"><label for="fStatus">Status</label><select id="fStatus">' +
+      Object.keys(STATUSES).map(function (s) { return '<option value="' + s + '"' + (t.status === s ? " selected" : "") + ">" + STATUSES[s] + "</option>"; }).join("") +
+      "</select></div></div>";
+    if (isNew) {
+      html += '<div class="field"><label for="fQty">Add multiple units</label><input id="fQty" type="number" min="1" max="50" value="1"></div>';
+      html += '<p class="note">Each unit gets its own tag so it can be checked out separately.</p>';
+    }
+    html += '<div class="field"><label for="fUrl">Product link</label><input id="fUrl" type="url" value="' + esc(t.url) + '" placeholder="https://"></div>';
+    html += '<div class="field"><label for="fCond">Condition notes</label><input id="fCond" value="' + esc(t.condition) + '"></div>';
+    html += '<div class="field"><label for="fNotes">Notes</label><textarea id="fNotes">' + esc(t.notes) + "</textarea></div>";
+    html += '<div class="field"><label>Photo</label><div class="photo-pick"><img id="fPhotoPrev" src="' + esc(t.photo || "assets/sharma-logo.png") + '" alt="">' +
+      '<button type="button" class="btn" id="fPhotoBtn">Choose photo</button></div>' +
+      '<input type="hidden" id="fPhoto" value="' + esc(t.photo || "") + '"></div>';
+
+    openSheet(isNew ? "Add Tool" : "Edit Tool", html, "Save", function () {
+      var name = ($("fName").value || "").trim();
+      if (!name) { toast("Enter a tool name"); return; }
+      var qty = 1;
+      if (isNew) qty = Math.max(1, Math.min(50, parseInt($("fQty").value, 10) || 1));
+      var priceRaw = ($("fPrice").value || "").trim();
+      var price = priceRaw === "" ? null : Number(priceRaw.replace(/[^0-9.]/g, ""));
+      if (price != null && isNaN(price)) price = null;
+      var patch = {
+        name: name,
+        brand: ($("fBrand").value || "").trim(),
+        model: ($("fModel").value || "").trim(),
+        category: ($("fCat").value || "").trim(),
+        serial: ($("fSerial").value || "").trim(),
+        price: price,
+        status: $("fStatus").value,
+        url: ($("fUrl").value || "").trim(),
+        condition: ($("fCond").value || "").trim(),
+        notes: ($("fNotes").value || "").trim(),
+        photo: $("fPhoto").value || ""
+      };
+      if (patch.status !== "checked_out") {
+        patch.holder = "";
+        patch.holderType = "";
+        patch.checkedOutAt = "";
+      }
+      if (isNew) {
+        var created = [];
+        for (var i = 1; i <= qty; i++) {
+          var tag = nextTag();
+          var item = normalizeTool(Object.assign({}, patch, {
+            id: tag, tag: tag,
+            unitNumber: i, unitCount: qty, unitLabel: "Unit #" + i,
+            groupLabel: name,
+            history: []
+          }));
+          state.tools.push(item);
+          created.push(item);
+        }
+        save();
+        closeSheet();
+        if (created.length === 1) openDetail(created[0].id);
+        else { state.view = "tools"; render(); }
+        toast(qty === 1 ? "Tool added" : qty + " units added");
+      } else {
+        var live = findTool(id);
+        Object.assign(live, patch);
+        save();
+        closeSheet();
+        render();
+        toast("Saved");
+      }
+    });
+
+    $("fPhotoBtn").addEventListener("click", function () { $("photoFile").click(); });
+  }
+
+  function renderSettings() {
+    var theme = currentTheme();
+    var html = '<div class="section-label">Appearance</div>';
+    html += '<div class="settings-group"><div class="set-row"><span>Light / Dark</span><div class="seg" id="themeSeg">' +
+      '<button type="button" data-theme-set="light"' + (theme === "light" ? ' class="active"' : "") + ">Light</button>" +
+      '<button type="button" data-theme-set="dark"' + (theme === "dark" ? ' class="active"' : "") + ">Dark</button>" +
+      "</div></div></div>";
+
+    html += '<div class="section-label">Backup</div><div class="settings-group">';
+    html += '<button class="set-row" id="exportJson"><span>Export JSON backup</span><span class="chev">›</span></button>';
+    html += '<button class="set-row" id="exportCsv"><span>Export CSV spreadsheet</span><span class="chev">›</span></button>';
+    html += '<button class="set-row" id="importJson"><span>Import JSON restore</span><span class="chev">›</span></button>';
+    html += '<button class="set-row" id="resetSeed"><span class="danger-text">Reset to starting inventory</span><span class="chev">›</span></button>';
+    html += "</div>";
+    html += '<p class="note">Starting inventory is the tools Sanjay added. Reset replaces the current list with that starting list.</p>';
+    html += '<div class="section-label">About</div><div class="settings-group">';
+    html += '<div class="set-row"><span>Tools tracked</span><span class="hint">' + state.tools.length + "</span></div>";
+    html += '<div class="set-row"><span>App</span><span class="hint">Tool Tracker</span></div>';
+    html += "</div>";
+    main.innerHTML = html;
+
+    main.querySelectorAll("[data-theme-set]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyTheme(btn.getAttribute("data-theme-set"));
+        renderSettings();
+      });
+    });
+    $("exportJson").addEventListener("click", exportJson);
+    $("exportCsv").addEventListener("click", exportCsv);
+    $("importJson").addEventListener("click", function () { $("importFile").click(); });
+    $("resetSeed").addEventListener("click", resetSeed);
+  }
+
+  function download(filename, text, type) {
+    var blob = new Blob([text], { type: type });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+
+  function exportJson() {
+    download("tool-tracker-backup.json", JSON.stringify({
+      app: "Sharma Tool Tracker",
+      exportedAt: nowIso(),
+      tools: state.tools
+    }, null, 2), "application/json");
+    toast("Backup exported");
+  }
+
+  function csvCell(v) {
+    var s = v == null ? "" : String(v);
+    if (/[",\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function exportCsv() {
+    var headers = ["Tag", "Unit", "Name", "Brand", "Model", "Category", "Serial", "Status", "Held by type", "Held by", "Checked out at", "Price", "Vendor", "Link", "Condition", "Notes"];
+    var lines = [headers.map(csvCell).join(",")];
+    state.tools.forEach(function (t) {
+      lines.push([
+        t.tag, t.unitLabel, t.name, t.brand, t.model, t.category, t.serial,
+        STATUSES[t.status] || t.status, HOLDER_TYPES[t.holderType] || "", t.holder,
+        t.checkedOutAt, t.price == null ? "" : t.price, t.vendor, t.url, t.condition, t.notes
+      ].map(csvCell).join(","));
+    });
+    download("tool-tracker.csv", lines.join("\n"), "text/csv");
+    toast("Spreadsheet exported");
+  }
+
+  function importJsonFile(file) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var data = JSON.parse(reader.result);
+        var tools = Array.isArray(data) ? data : data.tools;
+        if (!Array.isArray(tools)) throw new Error("bad");
+        state.tools = tools.map(normalizeTool);
+        save();
+        state.view = "tools";
+        render();
+        toast("Backup restored");
+      } catch (e) {
+        toast("That file could not be read");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function resetSeed() {
+    if (!state.seed) { toast("Starting inventory is not loaded"); return; }
+    if (!window.confirm("Reset to the starting inventory? Current check-outs and edits will be replaced.")) return;
+    state.tools = clone(state.seed.tools).map(normalizeTool);
+    save();
+    state.view = "tools";
+    state.statusFilter = "all";
+    state.categoryFilter = "all";
+    state.query = "";
+    render();
+    toast("Reset to starting inventory");
+  }
+
+  function setChrome() {
+    var back = $("backBtn");
+    var add = $("addBtn");
+    var title = $("pageTitle");
+    var sub = $("pageSub");
+    if (state.view === "detail") {
+      back.classList.remove("hidden");
+      add.classList.add("hidden");
+      var t = findTool(state.detailId);
+      title.textContent = t ? t.tag : "Tool";
+      sub.textContent = t ? (t.unitLabel || "Tool details") : "Tool details";
+    } else if (state.view === "settings") {
+      back.classList.add("hidden");
+      add.classList.add("hidden");
+      title.textContent = "Settings";
+      sub.textContent = "Tool Tracker";
+    } else {
+      back.classList.add("hidden");
+      add.classList.remove("hidden");
+      title.textContent = "Tool Tracker";
+      sub.textContent = "Sharma Electric & HVAC";
+    }
+    $("tabTools").classList.toggle("active", state.view !== "settings");
+    $("tabSettings").classList.toggle("active", state.view === "settings");
+  }
+
+  function render() {
+    setChrome();
+    if (state.view === "detail") renderDetail();
+    else if (state.view === "settings") renderSettings();
+    else renderTools();
+  }
+
+  function bindChrome() {
+    $("backBtn").addEventListener("click", function () {
+      state.view = "tools";
+      state.detailId = null;
+      render();
+    });
+    $("addBtn").addEventListener("click", function () { openEditor(null, true); });
+    $("tabTools").addEventListener("click", function () {
+      state.view = "tools";
+      state.detailId = null;
+      render();
+    });
+    $("tabSettings").addEventListener("click", function () {
+      state.view = "settings";
+      state.detailId = null;
+      render();
+    });
+    sheetCancel.addEventListener("click", closeSheet);
+    backdrop.addEventListener("click", closeSheet);
+    sheetDone.addEventListener("click", function () { if (sheetAction) sheetAction(); });
+    $("importFile").addEventListener("change", function (e) {
+      var f = e.target.files && e.target.files[0];
+      if (f) importJsonFile(f);
+      e.target.value = "";
+    });
+    $("photoFile").addEventListener("change", function (e) {
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      compressImage(f, function (data) {
+        var hidden = $("fPhoto");
+        var prev = $("fPhotoPrev");
+        if (hidden) hidden.value = data;
+        if (prev) prev.src = data;
+      });
+      e.target.value = "";
+    });
+  }
+
+  function start(seed) {
+    state.seed = seed;
+    var saved = loadSaved();
+    if (saved) {
+      state.tools = saved.tools.map(normalizeTool);
+    } else {
+      state.tools = clone(seed.tools || []).map(normalizeTool);
+      save();
+    }
+    applyTheme(currentTheme());
+    bindChrome();
+    render();
+  }
+
+  fetch("tools-seed.json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("seed"); return r.json(); })
+    .then(start)
+    .catch(function () {
+      main.innerHTML = '<div class="empty">Could not load the tool list.</div>';
+    });
+})();
