@@ -379,3 +379,10 @@ html[data-theme="dark"] .motor-badge.brushed { background: rgba(142, 142, 147, .
   .sort-k { display: none; }
   .list-toolbar .view-seg-btn { font-size: 12px; }
 }
+
+/* Tool Stats grid (detail view) */
+.stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.stat-tile { background: var(--bg-elev); border-radius: 14px; padding: 11px 13px 12px; box-shadow: var(--shadow); min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }
+.stat-label { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--label-2); line-height: 1.25; overflow-wrap: anywhere; }
+.stat-value { font-size: 17px; font-weight: 700; letter-spacing: -.01em; color: var(--label); line-height: 1.25; overflow-wrap: anywhere; }
+html[data-theme="dark"] .stat-tile { background: #1C1C1E; box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .08); }

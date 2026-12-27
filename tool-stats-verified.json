@@ -1,0 +1,688 @@
+{
+  "generatedOn": "2026-12-27",
+  "note": "Verified stats per unique model. Only numbers published by the manufacturer (Milwaukee Tool product pages; Amazon listing for AMZCNC) are included. Unpublished sub-stats are omitted.",
+  "models": {
+    "3450-20": {
+      "name": "M12 Subcompact Brushless 1/4\" Hex Impact Driver",
+      "source": "milwaukeetool.com 3450-20 product page spec table and features",
+      "stats": [
+        {
+          "label": "Max Torque",
+          "value": "1,100 in-lbs"
+        },
+        {
+          "label": "No-Load RPM",
+          "value": "0–3,000"
+        },
+        {
+          "label": "IPM",
+          "value": "0–4,100"
+        },
+        {
+          "label": "Length",
+          "value": "4.3 in"
+        },
+        {
+          "label": "Bare Weight",
+          "value": "1.3 lb"
+        },
+        {
+          "label": "Drive Size",
+          "value": "1/4 in Hex"
+        }
+      ]
+    },
+    "3601-20": {
+      "name": "M18 Compact Brushless 1/2\" Drill/Driver",
+      "source": "milwaukeetool.com 3601-20 product page spec table and features",
+      "stats": [
+        {
+          "label": "Peak Torque",
+          "value": "550 in-lbs"
+        },
+        {
+          "label": "Speed",
+          "value": "0–550 / 0–1,700 RPM"
+        },
+        {
+          "label": "Chuck",
+          "value": "1/2 in Metal Keyless"
+        },
+        {
+          "label": "Clutch",
+          "value": "13 Settings"
+        },
+        {
+          "label": "Length",
+          "value": "5.7 in"
+        },
+        {
+          "label": "Bare Weight",
+          "value": "2.3 lb"
+        }
+      ]
+    },
+    "3650-20": {
+      "name": "M18 Compact Brushless 1/4\" Hex Impact Driver",
+      "source": "milwaukeetool.com 3650-20 product page spec table and features",
+      "stats": [
+        {
+          "label": "Peak Torque",
+          "value": "1,700 in-lbs"
+        },
+        {
+          "label": "No-Load RPM",
+          "value": "0–3,600"
+        },
+        {
+          "label": "IPM",
+          "value": "0–4,900"
+        },
+        {
+          "label": "Length",
+          "value": "4.4 in"
+        },
+        {
+          "label": "Bare Weight",
+          "value": "1.7 lb"
+        },
+        {
+          "label": "Drive Size",
+          "value": "1/4 in Hex"
+        }
+      ]
+    },
+    "2625-20": {
+      "name": "M18 HACKZALL One-Handed Recip Saw",
+      "source": "milwaukeetool.com 2625-20 product page overview and spec table",
+      "stats": [
+        {
+          "label": "SPM",
+          "value": "0–3,000"
+        },
+        {
+          "label": "Stroke Length",
+          "value": "3/4 in"
+        },
+        {
+          "label": "Length",
+          "value": "13 in"
+        },
+        {
+          "label": "Bare Weight",
+          "value": "4.1 lb"
+        },
+        {
+          "label": "Blade Clamp",
+          "value": "QUIK-LOK Keyless"
+        }
+      ]
+    },
+    "2735-20": {
+      "name": "M18 LED Work Light",
+      "source": "milwaukeetool.com 2735-20 product page spec table (Runtime and Output by Mode: High XC5.0Ah 29hr, 100 Lumens). Head pivot omitted: page says 90 degrees in overview but 135 degrees in meta description.",
+      "stats": [
+        {
+          "label": "Lumens",
+          "value": "100"
+        },
+        {
+          "label": "Runtime",
+          "value": "Up to 29 hr (XC5.0)"
+        },
+        {
+          "label": "Length",
+          "value": "7.45 in"
+        },
+        {
+          "label": "Bare Weight",
+          "value": "1 lb"
+        },
+        {
+          "label": "Hands-Free",
+          "value": "Integrated Hook"
+        }
+      ]
+    },
+    "2626-20": {
+      "name": "M18 Oscillating Multi-Tool",
+      "source": "milwaukeetool.com 2626-20 product page and operator manual 58-14-2622 (dial 1 = 11,000 OPM, dial 12 = 18,000 OPM). Oscillation angle omitted: not published by Milwaukee.",
+      "stats": [
+        {
+          "label": "OPM",
+          "value": "11,000–18,000"
+        },
+        {
+          "label": "Speed Settings",
+          "value": "12-Setting Dial"
+        },
+        {
+          "label": "Length",
+          "value": "11-7/8 in"
+        },
+        {
+          "label": "Bare Weight",
+          "value": "2.65 lb"
+        },
+        {
+          "label": "Blade Change",
+          "value": "Tool-Free"
+        },
+        {
+          "label": "Work Light",
+          "value": "Built-In LED"
+        }
+      ]
+    },
+    "48-11-1840": {
+      "name": "M18 REDLITHIUM XC 4.0Ah Battery",
+      "source": "milwaukeetool.com 48-11-1840 product page spec table. Energy (Wh) omitted: not published on Milwaukee page.",
+      "stats": [
+        {
+          "label": "Voltage",
+          "value": "18V"
+        },
+        {
+          "label": "Capacity",
+          "value": "4.0 Ah"
+        },
+        {
+          "label": "Fuel Gauge",
+          "value": "Onboard"
+        },
+        {
+          "label": "Weight",
+          "value": "1.7 lb"
+        },
+        {
+          "label": "Rapid Charge",
+          "value": "48 min"
+        },
+        {
+          "label": "Standard Charge",
+          "value": "76 min"
+        }
+      ]
+    },
+    "48-11-1820": {
+      "name": "M18 REDLITHIUM CP 2.0Ah Battery",
+      "source": "milwaukeetool.com 48-11-1820 product page spec table and features. Energy (Wh) omitted: not published on Milwaukee page.",
+      "stats": [
+        {
+          "label": "Voltage",
+          "value": "18V"
+        },
+        {
+          "label": "Capacity",
+          "value": "2.0 Ah"
+        },
+        {
+          "label": "Fuel Gauge",
+          "value": "Onboard"
+        },
+        {
+          "label": "Weight",
+          "value": "0.95 lb"
+        },
+        {
+          "label": "Rapid Charge",
+          "value": "25 min"
+        },
+        {
+          "label": "Standard Charge",
+          "value": "42 min"
+        }
+      ]
+    },
+    "48-11-1850": {
+      "name": "M18 REDLITHIUM XC 5.0Ah Battery",
+      "source": "milwaukeetool.com 48-11-1850 product page spec table. Energy (Wh) omitted: not published on Milwaukee page.",
+      "stats": [
+        {
+          "label": "Voltage",
+          "value": "18V"
+        },
+        {
+          "label": "Capacity",
+          "value": "5.0 Ah"
+        },
+        {
+          "label": "Fuel Gauge",
+          "value": "Onboard"
+        },
+        {
+          "label": "Weight",
+          "value": "1.54 lb"
+        },
+        {
+          "label": "Rapid Charge",
+          "value": "60 min"
+        },
+        {
+          "label": "Standard Charge",
+          "value": "105 min"
+        }
+      ]
+    },
+    "2613-20": {
+      "name": "M18 Brushless 1\" SDS-Plus D-Handle Rotary Hammer",
+      "source": "milwaukeetool.com 2613-20 product page features and spec table",
+      "stats": [
+        {
+          "label": "Impact Energy",
+          "value": "1.95 ft-lbs"
+        },
+        {
+          "label": "BPM",
+          "value": "4,580"
+        },
+        {
+          "label": "No-Load RPM",
+          "value": "1,270"
+        },
+        {
+          "label": "Chuck",
+          "value": "1 in SDS-Plus"
+        },
+        {
+          "label": "Modes",
+          "value": "3 (Rotary Hammer, Hammer Only, Rotary Only)"
+        },
+        {
+          "label": "Bare Weight",
+          "value": "5.3 lb"
+        }
+      ]
+    },
+    "2529-20": {
+      "name": "M12 FUEL Compact Band Saw",
+      "source": "milwaukeetool.com 2529-20 product page overview and spec table. SFPM omitted: not published on Milwaukee page.",
+      "stats": [
+        {
+          "label": "Cut Capacity",
+          "value": "2-1/2 × 2-1/2 in"
+        },
+        {
+          "label": "Blade Length",
+          "value": "30-9/16 in"
+        },
+        {
+          "label": "Blade",
+          "value": "12/14 TPI"
+        },
+        {
+          "label": "Length",
+          "value": "14.12 in"
+        },
+        {
+          "label": "Bare Weight",
+          "value": "6 lb"
+        },
+        {
+          "label": "Speed Control",
+          "value": "Variable Trigger"
+        }
+      ]
+    },
+    "2448-20": {
+      "name": "M12 Cable Stapler",
+      "source": "milwaukeetool.com 2448-20 product page features and spec table",
+      "stats": [
+        {
+          "label": "Staples",
+          "value": "1 in Insulated"
+        },
+        {
+          "label": "Magazine",
+          "value": "45 Staples"
+        },
+        {
+          "label": "Per Charge",
+          "value": "1,200 (M12 CP2.0)"
+        },
+        {
+          "label": "Cable",
+          "value": "NM-B 14–10 AWG"
+        },
+        {
+          "label": "Length",
+          "value": "6.5 in"
+        },
+        {
+          "label": "Bare Weight",
+          "value": "4.6 lb"
+        }
+      ]
+    },
+    "AMZCNC 8-Ton": {
+      "name": "AMZCNC 8-Ton Hydraulic Knockout Punch Kit",
+      "source": "Amazon listing B09JC3XX1R (AMZCNC listing): 8 US ton, 6 die sets 1/2 to 2 in, 1/8 in steel and 1/16 in stainless, item weight 16.24 lb. Gauge omitted: listing says both 10 ga and 11 ga.",
+      "stats": [
+        {
+          "label": "Force",
+          "value": "8 Ton"
+        },
+        {
+          "label": "Dies",
+          "value": "6 (1/2–2 in Conduit)"
+        },
+        {
+          "label": "Max Steel",
+          "value": "1/8 in"
+        },
+        {
+          "label": "Max Stainless",
+          "value": "1/16 in"
+        },
+        {
+          "label": "Head",
+          "value": "360° Rotating"
+        },
+        {
+          "label": "Kit Weight",
+          "value": "16.24 lb"
+        }
+      ]
+    },
+    "48-22-8440": {
+      "name": "PACKOUT Stackable Crate",
+      "source": "milwaukeetool.com 48-22-8440 product page features and spec table",
+      "stats": [
+        {
+          "label": "Weight Capacity",
+          "value": "50 lb"
+        },
+        {
+          "label": "Exterior (W×D×H)",
+          "value": "18.7 × 15.3 × 9.9 in"
+        },
+        {
+          "label": "Interior (L×W×H)",
+          "value": "16 × 13 × 9 in"
+        },
+        {
+          "label": "Storage Volume",
+          "value": "1,872 cu in"
+        },
+        {
+          "label": "Material",
+          "value": "Impact-Resistant Polymer"
+        },
+        {
+          "label": "Weight",
+          "value": "5.8 lb"
+        }
+      ]
+    },
+    "48-22-8425": {
+      "name": "PACKOUT 22\" Large Tool Box",
+      "source": "milwaukeetool.com 48-22-8425 product page overview, features and spec table",
+      "stats": [
+        {
+          "label": "Weight Capacity",
+          "value": "100 lb"
+        },
+        {
+          "label": "Exterior (W×D×H)",
+          "value": "22.1 × 16.2 × 11.1 in"
+        },
+        {
+          "label": "Weather Seal",
+          "value": "IP65"
+        },
+        {
+          "label": "Tray",
+          "value": "Interior Organizer Tray"
+        },
+        {
+          "label": "Corners",
+          "value": "Metal Reinforced"
+        },
+        {
+          "label": "Weight",
+          "value": "12.2 lb"
+        }
+      ]
+    },
+    "48-22-8445": {
+      "name": "PACKOUT Wall-Mount Cabinet",
+      "source": "milwaukeetool.com 48-22-8445 product page overview, features and spec table",
+      "stats": [
+        {
+          "label": "Weight Capacity",
+          "value": "50 lb"
+        },
+        {
+          "label": "Exterior (W×D×H)",
+          "value": "19.5 × 14.5 × 14.7 in"
+        },
+        {
+          "label": "Mounting",
+          "value": "Hang or Stack"
+        },
+        {
+          "label": "Door",
+          "value": "Latching Quick-Access"
+        },
+        {
+          "label": "Body",
+          "value": "Impact-Resistant Polymer"
+        },
+        {
+          "label": "Weight",
+          "value": "16 lb"
+        }
+      ]
+    },
+    "48-22-8497": {
+      "name": "PACKOUT Large Wall Plate",
+      "source": "milwaukeetool.com 48-22-8497 product page overview, features and spec table",
+      "stats": [
+        {
+          "label": "Wall Capacity",
+          "value": "150 lb"
+        },
+        {
+          "label": "Vehicle Capacity",
+          "value": "75 lb"
+        },
+        {
+          "label": "Size (W×H×D)",
+          "value": "30.75 × 20 × 1.2 in"
+        },
+        {
+          "label": "Mounting",
+          "value": "Metal Reinforced Tracks"
+        },
+        {
+          "label": "Body",
+          "value": "Impact-Resistant Polymer"
+        },
+        {
+          "label": "Weight",
+          "value": "4.5 lb"
+        }
+      ]
+    },
+    "48-22-8485": {
+      "name": "PACKOUT Wall & Floor Mounting Plate",
+      "source": "milwaukeetool.com 48-22-8485 product page overview, features and spec table",
+      "stats": [
+        {
+          "label": "Wall Capacity",
+          "value": "50 lb"
+        },
+        {
+          "label": "Floor Capacity",
+          "value": "100 lb"
+        },
+        {
+          "label": "Size (W×L×H)",
+          "value": "23.4 × 18.4 × 1.1 in"
+        },
+        {
+          "label": "Stud Spacing",
+          "value": "16 in Hole Spacing"
+        },
+        {
+          "label": "Construction",
+          "value": "Impact-Resistant Polymer"
+        },
+        {
+          "label": "Weight",
+          "value": "3.47 lb"
+        }
+      ]
+    },
+    "MLBX24": {
+      "name": "Milwaukee 24\" REDSTICK Box Level",
+      "source": "milwaukeetool.com MLBX24 product page features and spec table (weight 1.805567 lb for 24 in). Frame material omitted: not stated on Milwaukee page.",
+      "stats": [
+        {
+          "label": "Length",
+          "value": "24 in"
+        },
+        {
+          "label": "Vial Accuracy",
+          "value": ".029° (.0005 in/in)"
+        },
+        {
+          "label": "Frame",
+          "value": "Reinforced Backbone"
+        },
+        {
+          "label": "End Caps",
+          "value": "Removable, High Density"
+        },
+        {
+          "label": "Vials",
+          "value": "SHARPSITE Magnified"
+        },
+        {
+          "label": "Weight",
+          "value": "1.81 lb"
+        }
+      ]
+    },
+    "MLBX48": {
+      "name": "Milwaukee 48\" REDSTICK Box Level",
+      "source": "milwaukeetool.com MLBX48 product page features and spec table (weight 3.048962 lb for 48 in). Frame material omitted: not stated on Milwaukee page.",
+      "stats": [
+        {
+          "label": "Length",
+          "value": "48 in"
+        },
+        {
+          "label": "Vial Accuracy",
+          "value": ".029° (.0005 in/in)"
+        },
+        {
+          "label": "Frame",
+          "value": "Reinforced Backbone"
+        },
+        {
+          "label": "End Caps",
+          "value": "Removable, High Density"
+        },
+        {
+          "label": "Vials",
+          "value": "SHARPSITE Magnified"
+        },
+        {
+          "label": "Weight",
+          "value": "3.05 lb"
+        }
+      ]
+    },
+    "2420-20": {
+      "name": "M12 HACKZALL One-Handed Recip Saw",
+      "source": "milwaukeetool.com 2420-20 product page overview and spec table (weight excluding battery 2.62 lb; overview 2.6 lb)",
+      "stats": [
+        {
+          "label": "SPM",
+          "value": "0–3,000"
+        },
+        {
+          "label": "Stroke Length",
+          "value": "1/2 in"
+        },
+        {
+          "label": "Length",
+          "value": "11 in"
+        },
+        {
+          "label": "Bare Weight",
+          "value": "2.6 lb"
+        },
+        {
+          "label": "Blade Clamp",
+          "value": "QUIK-LOK Keyless"
+        },
+        {
+          "label": "Speed Control",
+          "value": "Variable Trigger"
+        }
+      ]
+    },
+    "0852-20": {
+      "name": "M12 Compact Spot Blower",
+      "source": "milwaukeetool.com 0852-20 product page overview, features and spec table",
+      "stats": [
+        {
+          "label": "Air Volume",
+          "value": "175 CFM"
+        },
+        {
+          "label": "Air Speed",
+          "value": "110 MPH"
+        },
+        {
+          "label": "Speed Modes",
+          "value": "High / Low + Variable"
+        },
+        {
+          "label": "Length",
+          "value": "15 in"
+        },
+        {
+          "label": "Weight",
+          "value": "3.3 lb"
+        },
+        {
+          "label": "Noise",
+          "value": "78 dB"
+        }
+      ]
+    },
+    "2522-20": {
+      "name": "M12 FUEL 3\" Compact Cut-Off Tool",
+      "source": "milwaukeetool.com 2522-20 product page and Milwaukee operator's manual (Maximum Cutting Depth 0.64 in; Arbor Size 3/8 in or 7/16 in; net weight 1.52 lb)",
+      "stats": [
+        {
+          "label": "No-Load RPM",
+          "value": "20,000"
+        },
+        {
+          "label": "Wheel Diameter",
+          "value": "3 in"
+        },
+        {
+          "label": "Max Cut Depth",
+          "value": "0.64 in"
+        },
+        {
+          "label": "Arbor Size",
+          "value": "3/8 in or 7/16 in"
+        },
+        {
+          "label": "Rotation",
+          "value": "Reversible"
+        },
+        {
+          "label": "Bare Weight",
+          "value": "1.52 lb"
+        }
+      ]
+    }
+  }
+}

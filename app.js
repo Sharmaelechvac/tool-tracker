@@ -149,11 +149,13 @@
       status: "available", condition: "", notes: "",
       holderType: "", holder: "", checkedOutAt: "",
       motorType: "", platform: "", series: "", releaseDate: "", purchaseDate: "", warranty: "", keySpecs: "",
+      stats: [],
       history: []
     }, t || {});
     if (!out.id) out.id = out.tag || nextTag();
     if (!out.tag) out.tag = out.id;
     if (!Array.isArray(out.history)) out.history = [];
+    if (!Array.isArray(out.stats)) out.stats = [];
     if (!STATUSES[out.status]) out.status = "available";
     if (/^batteries\s*(&|and)\s*chargers?$/i.test(String(out.category || "").trim())) out.category = "Batteries";
     return out;
@@ -671,6 +673,7 @@
     html += kv("Serial number", t.serial || "Not entered");
     html += kv("Category", t.category || "—");
     html += "</div>";
+    html += statsGrid(t);
     html += specsCard(t);
     html += '<div class="list">';
     if (t.price != null && t.price !== "") html += kv("Purchase price", money(t.price));
@@ -729,6 +732,17 @@
     return v == null || v === "" ? "—" : v;
   }
 
+  function statsGrid(t) {
+    var stats = Array.isArray(t.stats) ? t.stats.filter(function (x) { return x && x.label && x.value != null && x.value !== ""; }) : [];
+    if (!stats.length) return "";
+    var html = '<div class="section-label">Tool Stats</div><div class="stat-grid">';
+    stats.forEach(function (x) {
+      html += '<div class="stat-tile"><div class="stat-label">' + esc(x.label) + '</div><div class="stat-value">' + esc(x.value) + "</div></div>";
+    });
+    html += "</div>";
+    return html;
+  }
+
   function specsCard(t) {
     var motor = t.motorType || "";
     var motorHtml = (motor === "Brushless" || motor === "Brushed")
@@ -742,7 +756,6 @@
     html += kv("Purchase date", specValue(t.purchaseDate));
     html += kv("Warranty", specValue(t.warranty));
     html += kv("Price", t.price != null && t.price !== "" ? money(t.price) : "—");
-    html += kv("Key specs", specValue(t.keySpecs));
     html += "</div>";
     return html;
   }
@@ -1232,6 +1245,17 @@
         }
       });
       var specFields = ["motorType", "platform", "series", "releaseDate", "purchaseDate", "warranty", "keySpecs"];
+      var seedByModel = {};
+      (seed.tools || []).forEach(function (t) { if (t.model && Array.isArray(t.stats) && t.stats.length && !seedByModel[t.model]) seedByModel[t.model] = t.stats; });
+      state.tools.forEach(function (t) {
+        var src = seedByKey[t.tag || t.id];
+        var stats = src && Array.isArray(src.stats) && src.stats.length ? src.stats : (t.model ? seedByModel[t.model] : null);
+        if (!stats || !stats.length) return;
+        if (JSON.stringify(t.stats || []) !== JSON.stringify(stats)) {
+          t.stats = clone(stats);
+          refreshed = true;
+        }
+      });
       state.tools.forEach(function (t) {
         var src = seedByKey[t.tag || t.id];
         if (!src) return;

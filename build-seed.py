@@ -4,6 +4,16 @@ import json
 
 # Rebuilds the flat individual tool list. Do not add kit groups.
 seed = json.loads(SEED)
+# Attach verified manufacturer stats (tool-stats-verified.json) to every tool by model.
+import os as _os
+_stats_path = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "tool-stats-verified.json")
+if _os.path.exists(_stats_path):
+    with open(_stats_path) as _f:
+        _models = json.load(_f)["models"]
+    for _t in seed["tools"]:
+        _k = "AMZCNC 8-Ton" if _t.get("model") == "8-Ton" else _t.get("model")
+        if _k in _models:
+            _t["stats"] = _models[_k]["stats"]
 
 with open("/workspace/tool-tracker/tools-seed.json", "w") as f:
     json.dump(seed, f, indent=2)

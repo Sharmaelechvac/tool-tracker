@@ -34,7 +34,33 @@
       "releaseDate": "April 2025",
       "purchaseDate": "",
       "warranty": "5-Year Tool",
-      "keySpecs": "1,100 in-lbs torque \u00b7 3,000 RPM \u00b7 1.3 lbs tool only"
+      "keySpecs": "1,100 in-lbs torque \u00b7 3,000 RPM \u00b7 1.3 lbs tool only",
+      "stats": [
+        {
+          "label": "Max Torque",
+          "value": "1,100 in-lbs"
+        },
+        {
+          "label": "No-Load RPM",
+          "value": "0\u20133,000"
+        },
+        {
+          "label": "IPM",
+          "value": "0\u20134,100"
+        },
+        {
+          "label": "Length",
+          "value": "4.3 in"
+        },
+        {
+          "label": "Bare Weight",
+          "value": "1.3 lb"
+        },
+        {
+          "label": "Drive Size",
+          "value": "1/4 in Hex"
+        }
+      ]
     },
     {
       "id": "TT-002",
@@ -67,7 +93,33 @@
       "releaseDate": "April 2025",
       "purchaseDate": "",
       "warranty": "5-Year Tool",
-      "keySpecs": "1,100 in-lbs torque \u00b7 3,000 RPM \u00b7 1.3 lbs tool only"
+      "keySpecs": "1,100 in-lbs torque \u00b7 3,000 RPM \u00b7 1.3 lbs tool only",
+      "stats": [
+        {
+          "label": "Max Torque",
+          "value": "1,100 in-lbs"
+        },
+        {
+          "label": "No-Load RPM",
+          "value": "0\u20133,000"
+        },
+        {
+          "label": "IPM",
+          "value": "0\u20134,100"
+        },
+        {
+          "label": "Length",
+          "value": "4.3 in"
+        },
+        {
+          "label": "Bare Weight",
+          "value": "1.3 lb"
+        },
+        {
+          "label": "Drive Size",
+          "value": "1/4 in Hex"
+        }
+      ]
     },
     {
       "id": "TT-003",
@@ -100,7 +152,33 @@
       "releaseDate": "August 2023",
       "purchaseDate": "",
       "warranty": "5-Year Tool",
-      "keySpecs": "550 in-lbs torque \u00b7 0-1,700 RPM \u00b7 2.3 lbs tool only"
+      "keySpecs": "550 in-lbs torque \u00b7 0-1,700 RPM \u00b7 2.3 lbs tool only",
+      "stats": [
+        {
+          "label": "Peak Torque",
+          "value": "550 in-lbs"
+        },
+        {
+          "label": "Speed",
+          "value": "0\u2013550 / 0\u20131,700 RPM"
+        },
+        {
+          "label": "Chuck",
+          "value": "1/2 in Metal Keyless"
+        },
+        {
+          "label": "Clutch",
+          "value": "13 Settings"
+        },
+        {
+          "label": "Length",
+          "value": "5.7 in"
+        },
+        {
+          "label": "Bare Weight",
+          "value": "2.3 lb"
+        }
+      ]
     },
     {
       "id": "TT-004",
@@ -133,7 +211,33 @@
       "releaseDate": "August 2023",
       "purchaseDate": "",
       "warranty": "5-Year Tool",
-      "keySpecs": "1,700 in-lbs peak torque \u00b7 0-3,600 RPM \u00b7 1.7 lbs tool only"
+      "keySpecs": "1,700 in-lbs peak torque \u00b7 0-3,600 RPM \u00b7 1.7 lbs tool only",
+      "stats": [
+        {
+          "label": "Peak Torque",
+          "value": "1,700 in-lbs"
+        },
+        {
+          "label": "No-Load RPM",
+          "value": "0\u20133,600"
+        },
+        {
+          "label": "IPM",
+          "value": "0\u20134,900"
+        },
+        {
+          "label": "Length",
+          "value": "4.4 in"
+        },
+        {
+          "label": "Bare Weight",
+          "value": "1.7 lb"
+        },
+        {
+          "label": "Drive Size",
+          "value": "1/4 in Hex"
+        }
+      ]
     },
     {
       "id": "TT-005",
@@ -166,7 +270,29 @@
       "releaseDate": "",
       "purchaseDate": "",
       "warranty": "5-Year Tool",
-      "keySpecs": "3,000 SPM \u00b7 3/4\" stroke \u00b7 4.1 lbs"
+      "keySpecs": "3,000 SPM \u00b7 3/4\" stroke \u00b7 4.1 lbs",
+      "stats": [
+        {
+          "label": "SPM",
+          "value": "0\u20133,000"
+        },
+        {
+          "label": "Stroke Length",
+          "value": "3/4 in"
+        },
+        {
+          "label": "Length",
+          "value": "13 in"
+        },
+        {
+          "label": "Bare Weight",
+          "value": "4.1 lb"
+        },
+        {
+          "label": "Blade Clamp",
+          "value": "QUIK-LOK Keyless"
+        }
+      ]
     },
     {
       "id": "TT-006",
@@ -199,7 +325,29 @@
       "releaseDate": "",
       "purchaseDate": "",
       "warranty": "5-Year Tool, LED Limited Lifetime",
-      "keySpecs": "100 lumens \u00b7 1 lb"
+      "keySpecs": "100 lumens \u00b7 1 lb",
+      "stats": [
+        {
+          "label": "Lumens",
+          "value": "100"
+        },
+        {
+          "label": "Runtime",
+          "value": "Up to 29 hr (XC5.0)"
+        },
+        {
+          "label": "Length",
+          "value": "7.45 in"
+        },
+        {
+          "label": "Bare Weight",
+          "value": "1 lb"
+        },
+        {
+          "label": "Hands-Free",
+          "value": "Integrated Hook"
+        }
+      ]
     },
     {
       "id": "TT-007",
@@ -232,7 +380,33 @@
       "releaseDate": "October 2013",
       "purchaseDate": "",
       "warranty": "5-Year Tool",
-      "keySpecs": "11,000\u201318,000 OPM \u00b7 2.65 lbs"
+      "keySpecs": "11,000\u201318,000 OPM \u00b7 2.65 lbs",
+      "stats": [
+        {
+          "label": "OPM",
+          "value": "11,000\u201318,000"
+        },
+        {
+          "label": "Speed Settings",
+          "value": "12-Setting Dial"
+        },
+        {
+          "label": "Length",
+          "value": "11-7/8 in"
+        },
+        {
+          "label": "Bare Weight",
+          "value": "2.65 lb"
+        },
+        {
+          "label": "Blade Change",
+          "value": "Tool-Free"
+        },
+        {
+          "label": "Work Light",
+          "value": "Built-In LED"
+        }
+      ]
     },
     {
       "id": "TT-008",
@@ -265,7 +439,33 @@
       "releaseDate": "",
       "purchaseDate": "",
       "warranty": "3-Year Battery",
-      "keySpecs": "18V \u00b7 4.0Ah \u00b7 1.7 lbs"
+      "keySpecs": "18V \u00b7 4.0Ah \u00b7 1.7 lbs",
+      "stats": [
+        {
+          "label": "Voltage",
+          "value": "18V"
+        },
+        {
+          "label": "Capacity",
+          "value": "4.0 Ah"
+        },
+        {
+          "label": "Fuel Gauge",
+          "value": "Onboard"
+        },
+        {
+          "label": "Weight",
+          "value": "1.7 lb"
+        },
+        {
+          "label": "Rapid Charge",
+          "value": "48 min"
+        },
+        {
+          "label": "Standard Charge",
+          "value": "76 min"
+        }
+      ]
     },
     {
       "id": "TT-009",
@@ -298,7 +498,33 @@
       "releaseDate": "",
       "purchaseDate": "",
       "warranty": "2-Year Battery",
-      "keySpecs": "18V \u00b7 2.0Ah \u00b7 0.95 lb"
+      "keySpecs": "18V \u00b7 2.0Ah \u00b7 0.95 lb",
+      "stats": [
+        {
+          "label": "Voltage",
+          "value": "18V"
+        },
+        {
+          "label": "Capacity",
+          "value": "2.0 Ah"
+        },
+        {
+          "label": "Fuel Gauge",
+          "value": "Onboard"
+        },
+        {
+          "label": "Weight",
+          "value": "0.95 lb"
+        },
+        {
+          "label": "Rapid Charge",
+          "value": "25 min"
+        },
+        {
+          "label": "Standard Charge",
+          "value": "42 min"
+        }
+      ]
     },
     {
       "id": "TT-012",
@@ -331,7 +557,33 @@
       "releaseDate": "",
       "purchaseDate": "",
       "warranty": "3-Year Battery",
-      "keySpecs": "18V \u00b7 5.0Ah \u00b7 1.54 lbs"
+      "keySpecs": "18V \u00b7 5.0Ah \u00b7 1.54 lbs",
+      "stats": [
+        {
+          "label": "Voltage",
+          "value": "18V"
+        },
+        {
+          "label": "Capacity",
+          "value": "5.0 Ah"
+        },
+        {
+          "label": "Fuel Gauge",
+          "value": "Onboard"
+        },
+        {
+          "label": "Weight",
+          "value": "1.54 lb"
+        },
+        {
+          "label": "Rapid Charge",
+          "value": "60 min"
+        },
+        {
+          "label": "Standard Charge",
+          "value": "105 min"
+        }
+      ]
     },
     {
       "id": "TT-013",
@@ -364,7 +616,33 @@
       "releaseDate": "",
       "purchaseDate": "",
       "warranty": "3-Year Battery",
-      "keySpecs": "18V \u00b7 5.0Ah \u00b7 1.54 lbs"
+      "keySpecs": "18V \u00b7 5.0Ah \u00b7 1.54 lbs",
+      "stats": [
+        {
+          "label": "Voltage",
+          "value": "18V"
+        },
+        {
+          "label": "Capacity",
+          "value": "5.0 Ah"
+        },
+        {
+          "label": "Fuel Gauge",
+          "value": "Onboard"
+        },
+        {
+          "label": "Weight",
+          "value": "1.54 lb"
+        },
+        {
+          "label": "Rapid Charge",
+          "value": "60 min"
+        },
+        {
+          "label": "Standard Charge",
+          "value": "105 min"
+        }
+      ]
     },
     {
       "id": "TT-014",
@@ -397,7 +675,33 @@
       "releaseDate": "",
       "purchaseDate": "",
       "warranty": "3-Year Battery",
-      "keySpecs": "18V \u00b7 5.0Ah \u00b7 1.54 lbs"
+      "keySpecs": "18V \u00b7 5.0Ah \u00b7 1.54 lbs",
+      "stats": [
+        {
+          "label": "Voltage",
+          "value": "18V"
+        },
+        {
+          "label": "Capacity",
+          "value": "5.0 Ah"
+        },
+        {
+          "label": "Fuel Gauge",
+          "value": "Onboard"
+        },
+        {
+          "label": "Weight",
+          "value": "1.54 lb"
+        },
+        {
+          "label": "Rapid Charge",
+          "value": "60 min"
+        },
+        {
+          "label": "Standard Charge",
+          "value": "105 min"
+        }
+      ]
     },
     {
       "id": "TT-015",
@@ -430,7 +734,33 @@
       "releaseDate": "",
       "purchaseDate": "",
       "warranty": "3-Year Battery",
-      "keySpecs": "18V \u00b7 5.0Ah \u00b7 1.54 lbs"
+      "keySpecs": "18V \u00b7 5.0Ah \u00b7 1.54 lbs",
+      "stats": [
+        {
+          "label": "Voltage",
+          "value": "18V"
+        },
+        {
+          "label": "Capacity",
+          "value": "5.0 Ah"
+        },
+        {
+          "label": "Fuel Gauge",
+          "value": "Onboard"
+        },
+        {
+          "label": "Weight",
+          "value": "1.54 lb"
+        },
+        {
+          "label": "Rapid Charge",
+          "value": "60 min"
+        },
+        {
+          "label": "Standard Charge",
+          "value": "105 min"
+        }
+      ]
     },
     {
       "id": "TT-016",
@@ -463,7 +793,33 @@
       "releaseDate": "March 2023",
       "purchaseDate": "",
       "warranty": "5-Year Tool",
-      "keySpecs": "1\" SDS-Plus \u00b7 1.95 ft-lbs impact energy \u00b7 5.3 lbs tool only"
+      "keySpecs": "1\" SDS-Plus \u00b7 1.95 ft-lbs impact energy \u00b7 5.3 lbs tool only",
+      "stats": [
+        {
+          "label": "Impact Energy",
+          "value": "1.95 ft-lbs"
+        },
+        {
+          "label": "BPM",
+          "value": "4,580"
+        },
+        {
+          "label": "No-Load RPM",
+          "value": "1,270"
+        },
+        {
+          "label": "Chuck",
+          "value": "1 in SDS-Plus"
+        },
+        {
+          "label": "Modes",
+          "value": "3 (Rotary Hammer, Hammer Only, Rotary Only)"
+        },
+        {
+          "label": "Bare Weight",
+          "value": "5.3 lb"
+        }
+      ]
     },
     {
       "id": "TT-017",
@@ -496,7 +852,33 @@
       "releaseDate": "January 2021",
       "purchaseDate": "",
       "warranty": "5-Year Tool",
-      "keySpecs": "2-1/2\" cut capacity \u00b7 6 lbs"
+      "keySpecs": "2-1/2\" cut capacity \u00b7 6 lbs",
+      "stats": [
+        {
+          "label": "Cut Capacity",
+          "value": "2-1/2 \u00d7 2-1/2 in"
+        },
+        {
+          "label": "Blade Length",
+          "value": "30-9/16 in"
+        },
+        {
+          "label": "Blade",
+          "value": "12/14 TPI"
+        },
+        {
+          "label": "Length",
+          "value": "14.12 in"
+        },
+        {
+          "label": "Bare Weight",
+          "value": "6 lb"
+        },
+        {
+          "label": "Speed Control",
+          "value": "Variable Trigger"
+        }
+      ]
     },
     {
       "id": "TT-018",
@@ -529,7 +911,33 @@
       "releaseDate": "June 2022",
       "purchaseDate": "",
       "warranty": "3-Year Tool",
-      "keySpecs": "1\" insulated cable staples \u00b7 45-staple magazine \u00b7 4.6 lbs"
+      "keySpecs": "1\" insulated cable staples \u00b7 45-staple magazine \u00b7 4.6 lbs",
+      "stats": [
+        {
+          "label": "Staples",
+          "value": "1 in Insulated"
+        },
+        {
+          "label": "Magazine",
+          "value": "45 Staples"
+        },
+        {
+          "label": "Per Charge",
+          "value": "1,200 (M12 CP2.0)"
+        },
+        {
+          "label": "Cable",
+          "value": "NM-B 14\u201310 AWG"
+        },
+        {
+          "label": "Length",
+          "value": "6.5 in"
+        },
+        {
+          "label": "Bare Weight",
+          "value": "4.6 lb"
+        }
+      ]
     },
     {
       "id": "TT-019",
@@ -562,7 +970,33 @@
       "releaseDate": "",
       "purchaseDate": "",
       "warranty": "",
-      "keySpecs": "8-ton ram \u00b7 6 dies, 1/2\" to 2\" conduit"
+      "keySpecs": "8-ton ram \u00b7 6 dies, 1/2\" to 2\" conduit",
+      "stats": [
+        {
+          "label": "Force",
+          "value": "8 Ton"
+        },
+        {
+          "label": "Dies",
+          "value": "6 (1/2\u20132 in Conduit)"
+        },
+        {
+          "label": "Max Steel",
+          "value": "1/8 in"
+        },
+        {
+          "label": "Max Stainless",
+          "value": "1/16 in"
+        },
+        {
+          "label": "Head",
+          "value": "360\u00b0 Rotating"
+        },
+        {
+          "label": "Kit Weight",
+          "value": "16.24 lb"
+        }
+      ]
     },
     {
       "id": "TT-020",
@@ -595,7 +1029,33 @@
       "releaseDate": "November 2019",
       "purchaseDate": "Dec 24, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "50 lb capacity \u00b7 1,872 cu in"
+      "keySpecs": "50 lb capacity \u00b7 1,872 cu in",
+      "stats": [
+        {
+          "label": "Weight Capacity",
+          "value": "50 lb"
+        },
+        {
+          "label": "Exterior (W\u00d7D\u00d7H)",
+          "value": "18.7 \u00d7 15.3 \u00d7 9.9 in"
+        },
+        {
+          "label": "Interior (L\u00d7W\u00d7H)",
+          "value": "16 \u00d7 13 \u00d7 9 in"
+        },
+        {
+          "label": "Storage Volume",
+          "value": "1,872 cu in"
+        },
+        {
+          "label": "Material",
+          "value": "Impact-Resistant Polymer"
+        },
+        {
+          "label": "Weight",
+          "value": "5.8 lb"
+        }
+      ]
     },
     {
       "id": "TT-021",
@@ -628,7 +1088,33 @@
       "releaseDate": "November 2019",
       "purchaseDate": "Dec 24, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "50 lb capacity \u00b7 1,872 cu in"
+      "keySpecs": "50 lb capacity \u00b7 1,872 cu in",
+      "stats": [
+        {
+          "label": "Weight Capacity",
+          "value": "50 lb"
+        },
+        {
+          "label": "Exterior (W\u00d7D\u00d7H)",
+          "value": "18.7 \u00d7 15.3 \u00d7 9.9 in"
+        },
+        {
+          "label": "Interior (L\u00d7W\u00d7H)",
+          "value": "16 \u00d7 13 \u00d7 9 in"
+        },
+        {
+          "label": "Storage Volume",
+          "value": "1,872 cu in"
+        },
+        {
+          "label": "Material",
+          "value": "Impact-Resistant Polymer"
+        },
+        {
+          "label": "Weight",
+          "value": "5.8 lb"
+        }
+      ]
     },
     {
       "id": "TT-022",
@@ -661,7 +1147,33 @@
       "releaseDate": "November 2019",
       "purchaseDate": "Dec 24, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "50 lb capacity \u00b7 1,872 cu in"
+      "keySpecs": "50 lb capacity \u00b7 1,872 cu in",
+      "stats": [
+        {
+          "label": "Weight Capacity",
+          "value": "50 lb"
+        },
+        {
+          "label": "Exterior (W\u00d7D\u00d7H)",
+          "value": "18.7 \u00d7 15.3 \u00d7 9.9 in"
+        },
+        {
+          "label": "Interior (L\u00d7W\u00d7H)",
+          "value": "16 \u00d7 13 \u00d7 9 in"
+        },
+        {
+          "label": "Storage Volume",
+          "value": "1,872 cu in"
+        },
+        {
+          "label": "Material",
+          "value": "Impact-Resistant Polymer"
+        },
+        {
+          "label": "Weight",
+          "value": "5.8 lb"
+        }
+      ]
     },
     {
       "id": "TT-023",
@@ -694,7 +1206,33 @@
       "releaseDate": "November 2019",
       "purchaseDate": "Dec 24, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "50 lb capacity \u00b7 1,872 cu in"
+      "keySpecs": "50 lb capacity \u00b7 1,872 cu in",
+      "stats": [
+        {
+          "label": "Weight Capacity",
+          "value": "50 lb"
+        },
+        {
+          "label": "Exterior (W\u00d7D\u00d7H)",
+          "value": "18.7 \u00d7 15.3 \u00d7 9.9 in"
+        },
+        {
+          "label": "Interior (L\u00d7W\u00d7H)",
+          "value": "16 \u00d7 13 \u00d7 9 in"
+        },
+        {
+          "label": "Storage Volume",
+          "value": "1,872 cu in"
+        },
+        {
+          "label": "Material",
+          "value": "Impact-Resistant Polymer"
+        },
+        {
+          "label": "Weight",
+          "value": "5.8 lb"
+        }
+      ]
     },
     {
       "id": "TT-024",
@@ -727,7 +1265,33 @@
       "releaseDate": "November 2019",
       "purchaseDate": "Dec 24, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "50 lb capacity \u00b7 1,872 cu in"
+      "keySpecs": "50 lb capacity \u00b7 1,872 cu in",
+      "stats": [
+        {
+          "label": "Weight Capacity",
+          "value": "50 lb"
+        },
+        {
+          "label": "Exterior (W\u00d7D\u00d7H)",
+          "value": "18.7 \u00d7 15.3 \u00d7 9.9 in"
+        },
+        {
+          "label": "Interior (L\u00d7W\u00d7H)",
+          "value": "16 \u00d7 13 \u00d7 9 in"
+        },
+        {
+          "label": "Storage Volume",
+          "value": "1,872 cu in"
+        },
+        {
+          "label": "Material",
+          "value": "Impact-Resistant Polymer"
+        },
+        {
+          "label": "Weight",
+          "value": "5.8 lb"
+        }
+      ]
     },
     {
       "id": "TT-025",
@@ -760,7 +1324,33 @@
       "releaseDate": "November 2019",
       "purchaseDate": "Dec 24, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "50 lb capacity \u00b7 1,872 cu in"
+      "keySpecs": "50 lb capacity \u00b7 1,872 cu in",
+      "stats": [
+        {
+          "label": "Weight Capacity",
+          "value": "50 lb"
+        },
+        {
+          "label": "Exterior (W\u00d7D\u00d7H)",
+          "value": "18.7 \u00d7 15.3 \u00d7 9.9 in"
+        },
+        {
+          "label": "Interior (L\u00d7W\u00d7H)",
+          "value": "16 \u00d7 13 \u00d7 9 in"
+        },
+        {
+          "label": "Storage Volume",
+          "value": "1,872 cu in"
+        },
+        {
+          "label": "Material",
+          "value": "Impact-Resistant Polymer"
+        },
+        {
+          "label": "Weight",
+          "value": "5.8 lb"
+        }
+      ]
     },
     {
       "id": "TT-026",
@@ -793,7 +1383,33 @@
       "releaseDate": "",
       "purchaseDate": "Dec 24, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "22\" wide \u00b7 IP65 weather seal \u00b7 12.2 lbs"
+      "keySpecs": "22\" wide \u00b7 IP65 weather seal \u00b7 12.2 lbs",
+      "stats": [
+        {
+          "label": "Weight Capacity",
+          "value": "100 lb"
+        },
+        {
+          "label": "Exterior (W\u00d7D\u00d7H)",
+          "value": "22.1 \u00d7 16.2 \u00d7 11.1 in"
+        },
+        {
+          "label": "Weather Seal",
+          "value": "IP65"
+        },
+        {
+          "label": "Tray",
+          "value": "Interior Organizer Tray"
+        },
+        {
+          "label": "Corners",
+          "value": "Metal Reinforced"
+        },
+        {
+          "label": "Weight",
+          "value": "12.2 lb"
+        }
+      ]
     },
     {
       "id": "TT-027",
@@ -826,7 +1442,33 @@
       "releaseDate": "",
       "purchaseDate": "Dec 24, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "22\" wide \u00b7 IP65 weather seal \u00b7 12.2 lbs"
+      "keySpecs": "22\" wide \u00b7 IP65 weather seal \u00b7 12.2 lbs",
+      "stats": [
+        {
+          "label": "Weight Capacity",
+          "value": "100 lb"
+        },
+        {
+          "label": "Exterior (W\u00d7D\u00d7H)",
+          "value": "22.1 \u00d7 16.2 \u00d7 11.1 in"
+        },
+        {
+          "label": "Weather Seal",
+          "value": "IP65"
+        },
+        {
+          "label": "Tray",
+          "value": "Interior Organizer Tray"
+        },
+        {
+          "label": "Corners",
+          "value": "Metal Reinforced"
+        },
+        {
+          "label": "Weight",
+          "value": "12.2 lb"
+        }
+      ]
     },
     {
       "id": "TT-028",
@@ -859,7 +1501,33 @@
       "releaseDate": "June 2022",
       "purchaseDate": "Dec 25, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "19.5\" W x 14.7\" H x 14.5\" D \u00b7 50 lb capacity"
+      "keySpecs": "19.5\" W x 14.7\" H x 14.5\" D \u00b7 50 lb capacity",
+      "stats": [
+        {
+          "label": "Weight Capacity",
+          "value": "50 lb"
+        },
+        {
+          "label": "Exterior (W\u00d7D\u00d7H)",
+          "value": "19.5 \u00d7 14.5 \u00d7 14.7 in"
+        },
+        {
+          "label": "Mounting",
+          "value": "Hang or Stack"
+        },
+        {
+          "label": "Door",
+          "value": "Latching Quick-Access"
+        },
+        {
+          "label": "Body",
+          "value": "Impact-Resistant Polymer"
+        },
+        {
+          "label": "Weight",
+          "value": "16 lb"
+        }
+      ]
     },
     {
       "id": "TT-029",
@@ -892,7 +1560,33 @@
       "releaseDate": "July 2024",
       "purchaseDate": "Dec 25, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "20\" x 30.75\" wall plate \u00b7 150 lb capacity"
+      "keySpecs": "20\" x 30.75\" wall plate \u00b7 150 lb capacity",
+      "stats": [
+        {
+          "label": "Wall Capacity",
+          "value": "150 lb"
+        },
+        {
+          "label": "Vehicle Capacity",
+          "value": "75 lb"
+        },
+        {
+          "label": "Size (W\u00d7H\u00d7D)",
+          "value": "30.75 \u00d7 20 \u00d7 1.2 in"
+        },
+        {
+          "label": "Mounting",
+          "value": "Metal Reinforced Tracks"
+        },
+        {
+          "label": "Body",
+          "value": "Impact-Resistant Polymer"
+        },
+        {
+          "label": "Weight",
+          "value": "4.5 lb"
+        }
+      ]
     },
     {
       "id": "TT-030",
@@ -925,7 +1619,33 @@
       "releaseDate": "August 2019",
       "purchaseDate": "Dec 25, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "50 lb wall-mounted \u00b7 100 lb floor-mounted"
+      "keySpecs": "50 lb wall-mounted \u00b7 100 lb floor-mounted",
+      "stats": [
+        {
+          "label": "Wall Capacity",
+          "value": "50 lb"
+        },
+        {
+          "label": "Floor Capacity",
+          "value": "100 lb"
+        },
+        {
+          "label": "Size (W\u00d7L\u00d7H)",
+          "value": "23.4 \u00d7 18.4 \u00d7 1.1 in"
+        },
+        {
+          "label": "Stud Spacing",
+          "value": "16 in Hole Spacing"
+        },
+        {
+          "label": "Construction",
+          "value": "Impact-Resistant Polymer"
+        },
+        {
+          "label": "Weight",
+          "value": "3.47 lb"
+        }
+      ]
     },
     {
       "id": "TT-031",
@@ -958,7 +1678,33 @@
       "releaseDate": "August 2019",
       "purchaseDate": "Dec 25, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "50 lb wall-mounted \u00b7 100 lb floor-mounted"
+      "keySpecs": "50 lb wall-mounted \u00b7 100 lb floor-mounted",
+      "stats": [
+        {
+          "label": "Wall Capacity",
+          "value": "50 lb"
+        },
+        {
+          "label": "Floor Capacity",
+          "value": "100 lb"
+        },
+        {
+          "label": "Size (W\u00d7L\u00d7H)",
+          "value": "23.4 \u00d7 18.4 \u00d7 1.1 in"
+        },
+        {
+          "label": "Stud Spacing",
+          "value": "16 in Hole Spacing"
+        },
+        {
+          "label": "Construction",
+          "value": "Impact-Resistant Polymer"
+        },
+        {
+          "label": "Weight",
+          "value": "3.47 lb"
+        }
+      ]
     },
     {
       "id": "TT-032",
@@ -991,7 +1737,33 @@
       "releaseDate": "August 2019",
       "purchaseDate": "Dec 25, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "50 lb wall-mounted \u00b7 100 lb floor-mounted"
+      "keySpecs": "50 lb wall-mounted \u00b7 100 lb floor-mounted",
+      "stats": [
+        {
+          "label": "Wall Capacity",
+          "value": "50 lb"
+        },
+        {
+          "label": "Floor Capacity",
+          "value": "100 lb"
+        },
+        {
+          "label": "Size (W\u00d7L\u00d7H)",
+          "value": "23.4 \u00d7 18.4 \u00d7 1.1 in"
+        },
+        {
+          "label": "Stud Spacing",
+          "value": "16 in Hole Spacing"
+        },
+        {
+          "label": "Construction",
+          "value": "Impact-Resistant Polymer"
+        },
+        {
+          "label": "Weight",
+          "value": "3.47 lb"
+        }
+      ]
     },
     {
       "id": "TT-033",
@@ -1024,7 +1796,33 @@
       "releaseDate": "",
       "purchaseDate": "",
       "warranty": "Limited Lifetime",
-      "keySpecs": "24\" box level \u00b7 accurate to .029\u00b0"
+      "keySpecs": "24\" box level \u00b7 accurate to .029\u00b0",
+      "stats": [
+        {
+          "label": "Length",
+          "value": "24 in"
+        },
+        {
+          "label": "Vial Accuracy",
+          "value": ".029\u00b0 (.0005 in/in)"
+        },
+        {
+          "label": "Frame",
+          "value": "Reinforced Backbone"
+        },
+        {
+          "label": "End Caps",
+          "value": "Removable, High Density"
+        },
+        {
+          "label": "Vials",
+          "value": "SHARPSITE Magnified"
+        },
+        {
+          "label": "Weight",
+          "value": "1.81 lb"
+        }
+      ]
     },
     {
       "id": "TT-034",
@@ -1057,7 +1855,33 @@
       "releaseDate": "",
       "purchaseDate": "",
       "warranty": "Limited Lifetime",
-      "keySpecs": "48\" box level \u00b7 accurate to .029\u00b0"
+      "keySpecs": "48\" box level \u00b7 accurate to .029\u00b0",
+      "stats": [
+        {
+          "label": "Length",
+          "value": "48 in"
+        },
+        {
+          "label": "Vial Accuracy",
+          "value": ".029\u00b0 (.0005 in/in)"
+        },
+        {
+          "label": "Frame",
+          "value": "Reinforced Backbone"
+        },
+        {
+          "label": "End Caps",
+          "value": "Removable, High Density"
+        },
+        {
+          "label": "Vials",
+          "value": "SHARPSITE Magnified"
+        },
+        {
+          "label": "Weight",
+          "value": "3.05 lb"
+        }
+      ]
     },
     {
       "id": "TT-035",
@@ -1090,7 +1914,33 @@
       "releaseDate": "",
       "purchaseDate": "Dec 27, 2026",
       "warranty": "5-Year Tool",
-      "keySpecs": "3,000 SPM \u00b7 1/2\" stroke \u00b7 2.6 lbs"
+      "keySpecs": "3,000 SPM \u00b7 1/2\" stroke \u00b7 2.6 lbs",
+      "stats": [
+        {
+          "label": "SPM",
+          "value": "0\u20133,000"
+        },
+        {
+          "label": "Stroke Length",
+          "value": "1/2 in"
+        },
+        {
+          "label": "Length",
+          "value": "11 in"
+        },
+        {
+          "label": "Bare Weight",
+          "value": "2.6 lb"
+        },
+        {
+          "label": "Blade Clamp",
+          "value": "QUIK-LOK Keyless"
+        },
+        {
+          "label": "Speed Control",
+          "value": "Variable Trigger"
+        }
+      ]
     },
     {
       "id": "TT-036",
@@ -1123,7 +1973,33 @@
       "releaseDate": "",
       "purchaseDate": "",
       "warranty": "Limited Lifetime",
-      "keySpecs": "22\" wide \u00b7 IP65 weather seal \u00b7 12.2 lbs"
+      "keySpecs": "22\" wide \u00b7 IP65 weather seal \u00b7 12.2 lbs",
+      "stats": [
+        {
+          "label": "Weight Capacity",
+          "value": "100 lb"
+        },
+        {
+          "label": "Exterior (W\u00d7D\u00d7H)",
+          "value": "22.1 \u00d7 16.2 \u00d7 11.1 in"
+        },
+        {
+          "label": "Weather Seal",
+          "value": "IP65"
+        },
+        {
+          "label": "Tray",
+          "value": "Interior Organizer Tray"
+        },
+        {
+          "label": "Corners",
+          "value": "Metal Reinforced"
+        },
+        {
+          "label": "Weight",
+          "value": "12.2 lb"
+        }
+      ]
     },
     {
       "id": "TT-037",
@@ -1156,7 +2032,33 @@
       "releaseDate": "August 2021",
       "purchaseDate": "",
       "warranty": "5-Year Tool",
-      "keySpecs": "175 CFM \u00b7 110 MPH \u00b7 2-speed + variable trigger \u00b7 3.3 lbs"
+      "keySpecs": "175 CFM \u00b7 110 MPH \u00b7 2-speed + variable trigger \u00b7 3.3 lbs",
+      "stats": [
+        {
+          "label": "Air Volume",
+          "value": "175 CFM"
+        },
+        {
+          "label": "Air Speed",
+          "value": "110 MPH"
+        },
+        {
+          "label": "Speed Modes",
+          "value": "High / Low + Variable"
+        },
+        {
+          "label": "Length",
+          "value": "15 in"
+        },
+        {
+          "label": "Weight",
+          "value": "3.3 lb"
+        },
+        {
+          "label": "Noise",
+          "value": "78 dB"
+        }
+      ]
     },
     {
       "id": "TT-038",
@@ -1189,7 +2091,33 @@
       "releaseDate": "September 2018",
       "purchaseDate": "",
       "warranty": "5-Year Tool",
-      "keySpecs": "20,000 RPM \u00b7 3\" wheel \u00b7 reversible rotation \u00b7 0.64\" max cut depth \u00b7 1.52 lbs"
+      "keySpecs": "20,000 RPM \u00b7 3\" wheel \u00b7 reversible rotation \u00b7 0.64\" max cut depth \u00b7 1.52 lbs",
+      "stats": [
+        {
+          "label": "No-Load RPM",
+          "value": "20,000"
+        },
+        {
+          "label": "Wheel Diameter",
+          "value": "3 in"
+        },
+        {
+          "label": "Max Cut Depth",
+          "value": "0.64 in"
+        },
+        {
+          "label": "Arbor Size",
+          "value": "3/8 in or 7/16 in"
+        },
+        {
+          "label": "Rotation",
+          "value": "Reversible"
+        },
+        {
+          "label": "Bare Weight",
+          "value": "1.52 lb"
+        }
+      ]
     }
   ]
 }
