@@ -350,3 +350,32 @@ html[data-theme="dark"] .motor-badge.brushless { background: rgba(48, 209, 88, .
 html[data-theme="dark"] .motor-badge.brushed { background: rgba(142, 142, 147, .28); color: #d1d1d6; }
 .specs .kv .v { text-align: right; }
 .specs .motor-badge { margin-left: 0; }
+
+/* Toolbar: List / Grid / Grouped switcher + Sort By pill */
+.list-toolbar {
+  display: flex; align-items: stretch; gap: 8px; margin: 0 0 12px; min-width: 0;
+}
+.list-toolbar .view-seg { flex: 1 1 auto; min-width: 0; margin: 0; }
+.list-toolbar .view-seg-btn { min-width: 0; padding-left: 4px; padding-right: 4px; white-space: nowrap; }
+.sort-pill {
+  position: relative; flex: 0 1 auto; min-width: 0; max-width: 58%;
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 0 9px 0 10px; border-radius: 9px; background: var(--fill);
+  color: var(--label); font-size: 13px; font-weight: 600; white-space: nowrap;
+  min-height: 34px; overflow: hidden;
+}
+.sort-pill.active { color: var(--blue); }
+.sort-ico { width: 16px; height: 16px; flex: none; }
+.sort-chev { width: 12px; height: 12px; flex: none; opacity: .7; }
+.sort-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.sort-k { font-weight: 500; opacity: .75; }
+.sort-pill select {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; border: 0; margin: 0; padding: 0; font-size: 16px;
+  -webkit-appearance: none; appearance: none; cursor: pointer;
+}
+.sort-pill:focus-within { box-shadow: 0 0 0 3px rgba(0, 122, 255, .35); }
+@media (max-width: 360px) {
+  .sort-k { display: none; }
+  .list-toolbar .view-seg-btn { font-size: 12px; }
+}

@@ -4,7 +4,21 @@
   var STORE_KEY = "sharmaToolTracker.v2";
   var THEME_KEY = "sharmaToolTracker.theme";
   var LAYOUT_KEY = "sharmaToolTracker.layout";
-  var RETIRED_SEED_IDS = ["TT-011"];
+  var SORT_KEY = "sharmaToolTracker.sort";
+  // Retired seed tools: TT-011 contractor bag, TT-010 M18/M12 Multi-Voltage Charger.
+  var RETIRED_SEED_IDS = ["TT-011", "TT-010"];
+  var SORT_OPTIONS = [
+    ["default", "Default"],
+    ["name_az", "Name (A–Z)"],
+    ["name_za", "Name (Z–A)"],
+    ["purchase_new", "Purchase Date (Newest)"],
+    ["release_new", "Release Date (Newest)"],
+    ["price_high", "Price (High to Low)"],
+    ["price_low", "Price (Low to High)"],
+    ["platform", "Platform"],
+    ["category", "Category"],
+    ["status", "Status"]
+  ];
   // Previous catalog names. A saved tool still using one of these gets the sharper seed name.
   // A name someone typed themselves is left alone.
   var PREVIOUS_SEED_NAMES = {
@@ -56,6 +70,7 @@
     categoryFilter: "all",
     seed: null,
     layout: "list",
+    sort: "default",
     expanded: {}
   };
 
@@ -140,7 +155,200 @@
     if (!out.tag) out.tag = out.id;
     if (!Array.isArray(out.history)) out.history = [];
     if (!STATUSES[out.status]) out.status = "available";
+    if (/^batteries\s*(&|and)\s*chargers?$/i.test(String(out.category || "").trim())) out.category = "Batteries";
     return out;
+  }
+
+  // A charger is the retired TT-010, anything filed under a Chargers category,
+  // or a tool whose name says it is a charger.
+  function isCharger(t) {
+    var id = String(t.tag || t.id || "");
+    if (RETIRED_SEED_IDS.indexOf(id) !== -1 || RETIRED_SEED_IDS.indexOf(String(t.id || "")) !== -1) return true;
+    if (/^chargers?$/i.test(String(t.category || "").trim())) return true;
+    return /\bchargers?\b/i.test(String(t.name || ""));
+  }
+
+  function dropChargers(list) {
+    return list.filter(function (t) { return !isCharger(t); });
+  }
+
+  // ---------- Sorting ----------
+  var MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+
+  // Reads YYYY-MM-DD, MM/DD/YYYY, "Dec 24, 2026", "December 24 2026", "April 2025", "Dec 2025", "2025".
+  // Returns a number (bigger = newer) or null when there is no usable date.
+  function parseToolDate(v) {
+    var s = String(v == null ? "" : v).trim();
+    if (!s) return null;
+    var m = s.match(/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?/);
+    if (m) return Date.UTC(+m[1], +m[2] - 1, m[3] ? +m[3] : 1);
+    m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+    if (m) { var y = +m[3]; if (y < 100) y += 2000; return Date.UTC(y, +m[1] - 1, +m[2]); }
+    m = s.match(/^([A-Za-z]{3,9})\.?\s+(?:(\d{1,2})(?:st|nd|rd|th)?,?\s+)?(\d{4})$/);
+    if (m) {
+      var mo = MONTHS[m[1].slice(0, 3).toLowerCase()];
+      if (mo != null) return Date.UTC(+m[3], mo, m[2] ? +m[2] : 1);
+    }
+    m = s.match(/^(\d{1,2})\s+([A-Za-z]{3,9})\.?,?\s+(\d{4})$/);
+    if (m) {
+      var mo2 = MONTHS[m[2].slice(0, 3).toLowerCase()];
+      if (mo2 != null) return Date.UTC(+m[3], mo2, +m[1]);
+    }
+    m = s.match(/^(\d{4})$/);
+    if (m) return Date.UTC(+m[1], 0, 1);
+    var d = Date.parse(s);
+    return isNaN(d) ? null : d;
+  }
+
+  function priceValue(t) {
+    if (t.price == null || t.price === "") return null;
+    var n = Number(String(t.price).replace(/[^0-9.]/g, ""));
+    return isNaN(n) ? null : n;
+  }
+
+  function idNumber(t) {
+    var m = String(t.tag || t.id || "").match(/(\d+)$/);
+    return m ? parseInt(m[1], 10) : 999999;
+  }
+
+  function byId(a, b) {
+    var d = idNumber(a) - idNumber(b);
+    if (d) return d;
+    return String(a.tag || a.id).localeCompare(String(b.tag || b.id));
+  }
+
+  function nameOf(t) { return String(t.groupLabel || t.name || ""); }
+
+  function cmpName(a, b) {
+    var d = nameOf(a).localeCompare(nameOf(b), "en", { sensitivity: "base", numeric: true });
+    if (d) return d;
+    return String(a.name || "").localeCompare(String(b.name || ""), "en", { sensitivity: "base", numeric: true });
+  }
+
+  function platformRank(t) {
+    var p = String(t.platform || "").trim().toUpperCase();
+    if (/^M18\b/.test(p) && !/M12/.test(p)) return 0;
+    if (/^M12\b/.test(p)) return 1;
+    if (/^M18/.test(p)) return 0;
+    if (/PACKOUT/.test(p)) return 2;
+    return 3; // Hand / Other (REDSTICK, manual hydraulic, blank, anything else)
+  }
+
+  function statusRank(t) {
+    if (t.status === "available") return 0;
+    if (t.status === "checked_out") return 1;
+    if (t.status === "maintenance") return 2; // Needs Service
+    return 3; // Missing
+  }
+
+  // Newest first; items with no date go to the bottom.
+  function cmpDateDesc(field) {
+    return function (a, b) {
+      var da = parseToolDate(a[field]), db = parseToolDate(b[field]);
+      if (da == null && db == null) return 0;
+      if (da == null) return 1;
+      if (db == null) return -1;
+      return db - da;
+    };
+  }
+
+  function cmpPrice(dir) {
+    return function (a, b) {
+      var pa = priceValue(a), pb = priceValue(b);
+      if (pa == null && pb == null) return 0;
+      if (pa == null) return 1;
+      if (pb == null) return -1;
+      return dir === "high" ? pb - pa : pa - pb;
+    };
+  }
+
+  function toolComparator(mode) {
+    return function (a, b) {
+      var d = 0;
+      if (mode === "name_az") d = cmpName(a, b);
+      else if (mode === "name_za") d = -cmpName(a, b);
+      else if (mode === "purchase_new") d = cmpDateDesc("purchaseDate")(a, b);
+      else if (mode === "release_new") d = cmpDateDesc("releaseDate")(a, b);
+      else if (mode === "price_high") d = cmpPrice("high")(a, b);
+      else if (mode === "price_low") d = cmpPrice("low")(a, b);
+      else if (mode === "platform") d = platformRank(a) - platformRank(b) || cmpName(a, b);
+      else if (mode === "category") d = String(a.category || "").localeCompare(String(b.category || ""), "en", { sensitivity: "base" }) || cmpName(a, b);
+      else if (mode === "status") d = statusRank(a) - statusRank(b) || cmpName(a, b);
+      return d || byId(a, b);
+    };
+  }
+
+  function currentSort() {
+    for (var i = 0; i < SORT_OPTIONS.length; i++) if (SORT_OPTIONS[i][0] === state.sort) return state.sort;
+    return "default";
+  }
+
+  function sortTools(list) {
+    return list.slice().sort(toolComparator(currentSort()));
+  }
+
+  function loadSort() {
+    try { state.sort = localStorage.getItem(SORT_KEY) || "default"; } catch (e) { state.sort = "default"; }
+    state.sort = currentSort();
+  }
+
+  function sortLabel(mode) {
+    for (var i = 0; i < SORT_OPTIONS.length; i++) if (SORT_OPTIONS[i][0] === mode) return SORT_OPTIONS[i][1];
+    return "Default";
+  }
+
+  function sortControl() {
+    var cur = currentSort();
+    var html = '<label class="sort-pill' + (cur !== "default" ? " active" : "") + '" for="sortSelect">' +
+      '<svg class="sort-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M7 20l-3-3M7 20l3-3M13 6h8M13 12h6M13 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '<span class="sort-text"><span class="sort-k">Sort:</span> ' + esc(sortLabel(cur)) + '</span>' +
+      '<svg class="sort-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l4-4 4 4M8 15l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '<select id="sortSelect" aria-label="Sort by">';
+    SORT_OPTIONS.forEach(function (o) {
+      html += '<option value="' + o[0] + '"' + (o[0] === cur ? " selected" : "") + ">" + esc(o[1]) + "</option>";
+    });
+    return html + "</select></label>";
+  }
+
+  function toolbarHtml() {
+    return '<div class="list-toolbar">' + layoutSwitcher() + sortControl() + "</div>";
+  }
+
+  // Group-level value used to order groups in Grouped view.
+  function groupSort(groups, order) {
+    var mode = currentSort();
+    if (mode === "default") {
+      return order.slice().sort(function (ka, kb) {
+        var a = groups[ka].slice().sort(byId)[0], b = groups[kb].slice().sort(byId)[0];
+        return byId(a, b);
+      });
+    }
+    function rep(items) {
+      var sorted = items.slice().sort(toolComparator(mode));
+      var r = Object.assign({}, sorted[0]);
+      if (mode === "purchase_new" || mode === "release_new") {
+        var f = mode === "purchase_new" ? "purchaseDate" : "releaseDate";
+        var best = null, bestV = null;
+        items.forEach(function (t) {
+          var v = parseToolDate(t[f]);
+          if (v != null && (best == null || v > best)) { best = v; bestV = t[f]; }
+        });
+        r[f] = bestV || "";
+      } else if (mode === "price_high" || mode === "price_low") {
+        var prices = items.map(priceValue).filter(function (p) { return p != null; });
+        if (!prices.length) r.price = null;
+        else r.price = mode === "price_high" ? Math.max.apply(null, prices) : Math.min.apply(null, prices);
+      } else if (mode === "status") {
+        r.status = items.slice().sort(function (a, b) { return statusRank(a) - statusRank(b); })[0].status;
+      }
+      r.name = nameOf(sorted[0]);
+      r.groupLabel = nameOf(sorted[0]);
+      return r;
+    }
+    var reps = {};
+    order.forEach(function (k) { reps[k] = rep(groups[k]); });
+    var cmp = toolComparator(mode);
+    return order.slice().sort(function (ka, kb) { return cmp(reps[ka], reps[kb]); });
   }
 
   function nextTag() {
@@ -269,9 +477,10 @@
       if (!groups[k]) { groups[k] = []; order.push(k); }
       groups[k].push(t);
     });
+    order = groupSort(groups, order);
     var html = '<section class="tool-groups">';
     order.forEach(function (k, i) {
-      var items = groups[k];
+      var items = groups[k].slice().sort(toolComparator(currentSort()));
       var first = items[0];
       var open = !!state.expanded[k] || !!state.query.trim();
       var avail = items.filter(function (t) { return t.status === "available"; }).length;
@@ -330,9 +539,9 @@
     });
     html += "</div>";
 
-    html += layoutSwitcher();
+    html += toolbarHtml();
 
-    var list = filteredTools();
+    var list = sortTools(filteredTools());
     if (!list.length) {
       html += '<div class="empty">No tools match this search.</div>';
       main.innerHTML = html;
@@ -411,6 +620,15 @@
           again.focus();
           try { again.setSelectionRange(pos, pos); } catch (e) {}
         }
+      });
+    }
+    var sortSel = $("sortSelect");
+    if (sortSel) {
+      sortSel.addEventListener("change", function () {
+        state.sort = sortSel.value;
+        state.sort = currentSort();
+        try { localStorage.setItem(SORT_KEY, state.sort); } catch (e) {}
+        renderTools();
       });
     }
     var clear = $("clearSearch");
@@ -867,7 +1085,7 @@
         var data = JSON.parse(reader.result);
         var tools = Array.isArray(data) ? data : data.tools;
         if (!Array.isArray(tools)) throw new Error("bad");
-        state.tools = tools.map(normalizeTool);
+        state.tools = dropChargers(tools.map(normalizeTool));
         save();
         state.view = "tools";
         render();
@@ -882,7 +1100,7 @@
   function resetSeed() {
     if (!state.seed) { toast("Starting inventory is not loaded"); return; }
     if (!window.confirm("Reset to the starting inventory? Current check-outs and edits will be replaced.")) return;
-    state.tools = clone(state.seed.tools).map(normalizeTool);
+    state.tools = dropChargers(clone(state.seed.tools).map(normalizeTool));
     save();
     state.view = "tools";
     state.statusFilter = "all";
@@ -966,14 +1184,14 @@
   function start(seed) {
     state.seed = seed;
     loadLayout();
+    loadSort();
     var saved = loadSaved();
     if (saved) {
       state.tools = saved.tools.map(normalizeTool);
-      // Drop retired seed tools (for example the removed contractor bag, TT-011).
+      // Drop retired seed tools (the removed contractor bag TT-011, and the removed charger TT-010
+      // plus any other charger), without touching anything else saved on the phone.
       var beforeRetire = state.tools.length;
-      state.tools = state.tools.filter(function (t) {
-        return RETIRED_SEED_IDS.indexOf(t.tag || t.id) === -1 && RETIRED_SEED_IDS.indexOf(t.id) === -1;
-      });
+      state.tools = dropChargers(state.tools);
       if (state.tools.length !== beforeRetire) save();
       // Add any seed tools this device has not seen yet (for example newly staged items),
       // without touching tools already saved on the device.
@@ -1030,7 +1248,7 @@
       });
       if (added || refreshed) save();
     } else {
-      state.tools = clone(seed.tools || []).map(normalizeTool);
+      state.tools = dropChargers(clone(seed.tools || []).map(normalizeTool));
       save();
       var seenAll = {};
       state.tools.forEach(function (t) { seenAll[t.tag || t.id] = true; });
