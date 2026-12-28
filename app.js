@@ -237,6 +237,200 @@
     return sheet && !sheet.classList.contains("hidden");
   }
 
+
+  // Plain-English tool names (Mr. Sharma, Dec 28, 2026): the name leads with what the tool is.
+  // Brand, platform (M12/M18) and line (PACKOUT, HACKZALL, FUEL, REDLITHIUM...) live in the metadata line.
+  var CATALOG_NAMES = {
+    "TT-001": '1/4" Hex Impact (Subcompact)',
+    "TT-002": '1/4" Hex Impact (Subcompact)',
+    "TT-003": '1/2" Compact Drill/Driver',
+    "TT-004": '1/4" Hex Impact (Compact)',
+    "TT-005": "One-Handed Recip Saw",
+    "TT-006": "LED Stick Work Light",
+    "TT-007": "Oscillating Multi-Tool",
+    "TT-008": "4.0Ah XC Battery",
+    "TT-009": "2.0Ah Compact Battery",
+    "TT-012": "5.0Ah XC Battery",
+    "TT-013": "5.0Ah XC Battery",
+    "TT-014": "5.0Ah XC Battery",
+    "TT-015": "5.0Ah XC Battery",
+    "TT-016": '1" SDS-Plus D-Handle Rotary Hammer',
+    "TT-017": '2-1/2" Compact Band Saw',
+    "TT-018": "Romex Cable Stapler",
+    "TT-019": '8-Ton Hydraulic Knockout Kit (1/2"–2")',
+    "TT-020": "Stackable Crate",
+    "TT-021": "Stackable Crate",
+    "TT-022": "Stackable Crate",
+    "TT-023": "Stackable Crate",
+    "TT-024": "Stackable Crate",
+    "TT-025": "Stackable Crate",
+    "TT-026": '22" Large Tool Box',
+    "TT-027": '22" Large Tool Box',
+    "TT-028": "Red Wall-Mount Cabinet",
+    "TT-029": "Large Black Wall Plate",
+    "TT-030": "Wall & Floor Mounting Plate",
+    "TT-031": "Wall & Floor Mounting Plate",
+    "TT-032": "Wall & Floor Mounting Plate",
+    "TT-033": '24" Box Level',
+    "TT-034": '48" Box Level',
+    "TT-035": "One-Handed Recip Saw",
+    "TT-036": '22" Large Tool Box',
+    "TT-037": "Compact Spot Blower",
+    "TT-038": '3" Compact Cut-Off Tool',
+    "TT-039": "2.0Ah Compact Battery"
+  };
+  var CATALOG_OLD_NAMES = {
+    "TT-001": ['M12 Subcompact 1/4" Hex Impact'],
+    "TT-002": ['M12 Subcompact 1/4" Hex Impact'],
+    "TT-003": ['M18 Compact 1/2" Drill/Driver'],
+    "TT-004": ['M18 Compact 1/4" Hex Impact'],
+    "TT-005": ["M18 HACKZALL One-Handed Recip Saw"],
+    "TT-006": ["M18 LED Stick Work Light"],
+    "TT-007": ["M18 Oscillating Multi-Tool"],
+    "TT-008": ["M18 REDLITHIUM XC 4.0Ah Battery"],
+    "TT-009": ["M18 REDLITHIUM CP 2.0Ah Battery"],
+    "TT-012": ["M18 REDLITHIUM XC 5.0Ah Battery"],
+    "TT-013": ["M18 REDLITHIUM XC 5.0Ah Battery"],
+    "TT-014": ["M18 REDLITHIUM XC 5.0Ah Battery"],
+    "TT-015": ["M18 REDLITHIUM XC 5.0Ah Battery"],
+    "TT-016": ['M18 1" SDS-Plus D-Handle Rotary Hammer'],
+    "TT-017": ['M12 FUEL 2-1/2" Compact Band Saw'],
+    "TT-018": ["M12 Romex Cable Stapler"],
+    "TT-019": ['AMZCNC 8-Ton Hydraulic Knockout Kit (1/2"–2")', 'AMZCNC 8-Ton Hydraulic Knockout Kit (1/2"-2")'],
+    "TT-033": ['Milwaukee 24" REDSTICK Box Level'],
+    "TT-034": ['Milwaukee 48" REDSTICK Box Level'],
+    "TT-035": ["M12 HACKZALL One-Handed Recip Saw"],
+    "TT-037": ["M12 Compact Spot Blower"],
+    "TT-038": ['M12 FUEL 3" Compact Cut-Off Tool']
+  };
+  var LEADING_BRAND_WORDS = ["milwaukee", "dewalt", "de walt", "klein", "makita", "bosch", "fluke", "greenlee", "ridgid", "hilti", "ryobi", "amzcnc", "knipex", "southwire", "ideal"];
+  var LEADING_LINE_WORDS = ["packout", "redlithium", "fuel", "hackzall", "sawzall", "force logic", "redstick", "shockwave", "hole dozer"];
+  var LEADING_PLATFORM_WORDS = ["m12", "m18", "m28", "mx fuel"];
+
+  function leadingWordMatch(name, word) {
+    var n = String(name || "");
+    var re = new RegExp("^\\s*" + word.replace(/\s+/g, "\\s+") + "(?=$|[\\s\\-–—:·,(])", "i");
+    return re.test(n) ? n.replace(re, "").replace(/^[\s\-–—:·,]+/, "") : null;
+  }
+
+  // Moves leading brand / platform / line words out of a typed name into brand, platform and series when those are blank.
+  function normalizeTypedName(name, meta) {
+    meta = meta || {};
+    var out = String(name || "").trim();
+    var moved = [];
+    var changed = true;
+    while (changed && out) {
+      changed = false;
+      var groups = [
+        { words: LEADING_BRAND_WORDS, field: "brand" },
+        { words: LEADING_PLATFORM_WORDS, field: "platform" },
+        { words: LEADING_LINE_WORDS, field: "series" }
+      ];
+      for (var g = 0; g < groups.length && !changed; g++) {
+        for (var i = 0; i < groups[g].words.length; i++) {
+          var rest = leadingWordMatch(out, groups[g].words[i]);
+          if (rest !== null && rest.trim()) {
+            var word = out.slice(0, out.length - rest.length).replace(/[\s\-–—:·,]+$/, "").trim();
+            var f = groups[g].field;
+            if (!meta[f]) meta[f] = word.toUpperCase() === word || f !== "brand" ? word : word;
+            if (f !== "brand" && meta[f] && /^m\d+$/i.test(meta[f])) meta[f] = meta[f].toUpperCase();
+            moved.push(word);
+            out = rest.trim();
+            changed = true;
+            break;
+          }
+        }
+      }
+    }
+    return { name: out || String(name || "").trim(), moved: moved };
+  }
+
+  function startsWithBrandOrLine(name) {
+    var all = LEADING_BRAND_WORDS.concat(LEADING_LINE_WORDS, LEADING_PLATFORM_WORDS);
+    for (var i = 0; i < all.length; i++) {
+      var rest = leadingWordMatch(name, all[i]);
+      if (rest !== null && rest.trim()) return true;
+    }
+    return false;
+  }
+
+  function knownCatalogName(key, value) {
+    var v = String(value || "").trim();
+    if (!v) return true;
+    var list = (CATALOG_OLD_NAMES[key] || []).concat(PREVIOUS_SEED_NAMES[key] || []);
+    if (/^PACKOUT /.test(v) || /^M1[28] /.test(v)) return true;
+    return list.indexOf(v) !== -1;
+  }
+
+  // Returns true when anything changed. Only touches name, groupLabel, and unit counts for the 2.0Ah battery pair.
+  function applyCatalogNaming(list) {
+    var changed = false;
+    (list || []).forEach(function (t) {
+      var key = t.tag || t.id;
+      var canon = CATALOG_NAMES[key];
+      if (canon) {
+        if (t.name !== canon && (knownCatalogName(key, t.name) || startsWithBrandOrLine(t.name))) {
+          t.name = canon;
+          changed = true;
+        }
+        if (t.groupLabel !== canon && (knownCatalogName(key, t.groupLabel) || startsWithBrandOrLine(t.groupLabel) || (!t.groupLabel && t.name === canon))) {
+          t.groupLabel = canon;
+          changed = true;
+        }
+      } else {
+        var meta = { brand: t.brand || "", platform: t.platform || "", series: t.series || "" };
+        var res = normalizeTypedName(t.name, meta);
+        if (res.moved.length && res.name !== t.name) {
+          t.name = res.name;
+          if (!t.brand && meta.brand) t.brand = meta.brand;
+          if (!t.platform && meta.platform) t.platform = meta.platform;
+          if (!t.series && meta.series) t.series = meta.series;
+          if (!t.groupLabel || t.groupLabel === "" ) t.groupLabel = res.name;
+          changed = true;
+        }
+        if (t.groupLabel && startsWithBrandOrLine(t.groupLabel)) {
+          var g2 = normalizeTypedName(t.groupLabel, {});
+          if (g2.name !== t.groupLabel) { t.groupLabel = g2.name; changed = true; }
+        }
+      }
+    });
+    // Mr. Sharma has 2 of the M18 2.0Ah compact batteries: TT-009 (Unit #1) and TT-039 (Unit #2).
+    var pair = (list || []).filter(function (t) { var k = t.tag || t.id; return k === "TT-009" || k === "TT-039"; });
+    if (pair.length === 2) {
+      pair.forEach(function (t) {
+        if (Number(t.unitCount) !== 2) { t.unitCount = 2; changed = true; }
+      });
+    }
+    return changed;
+  }
+
+  function ensureSecondBattery(list) {
+    if (!state.seed) return false;
+    var deleted = state.deletedIds || {};
+    if (deleted["TT-039"]) return false;
+    var has = (list || []).some(function (t) { return (t.tag || t.id) === "TT-039"; });
+    if (has) return false;
+    var src = (state.seed.tools || []).filter(function (t) { return (t.tag || t.id) === "TT-039"; })[0];
+    if (!src) return false;
+    var copy = normalizeTool(clone(src));
+    copy.status = "available";
+    copy.holder = "";
+    copy.holderType = "";
+    copy.checkedOutAt = "";
+    copy.history = [];
+    list.push(copy);
+    list.sort(byId);
+    return true;
+  }
+
+  var catalogPushNeeded = false;
+  function reconcileCatalog(list) {
+    var a = ensureSecondBattery(list);
+    var b = applyCatalogNaming(list);
+    if (a || b) catalogPushNeeded = true;
+    return list;
+  }
+
   function applySeedRefresh(tools) {
     var list = dropChargers((tools || []).map(normalizeTool));
     if (!state.seed) return list;
@@ -259,7 +453,7 @@
         if ((t[f] == null || t[f] === "") && src[f]) t[f] = src[f];
       });
     });
-    return list;
+    return reconcileCatalog(list);
   }
 
   function mergeToolLists(localTools, remoteTools, localDeleted, remoteDeleted) {
@@ -428,7 +622,12 @@
         }
         syncInFlight = false;
         setSyncStatus("synced");
-        if (pushQueued) schedulePush();
+        if (catalogPushNeeded) {
+          catalogPushNeeded = false;
+          state.dirty = true;
+          saveLocal();
+          schedulePush();
+        } else if (pushQueued) schedulePush();
         return true;
       })
       .catch(function () {
@@ -735,6 +934,7 @@
     var hay = [
       t.name, t.brand, t.model, t.serial, t.tag, t.unitLabel, t.category,
       t.holder, t.groupLabel, t.vendor, t.notes, t.condition,
+      t.platform, t.series, t.motorType,
       HOLDER_TYPES[t.holderType] || ""
     ].join(" ").toLowerCase();
     return q.split(/\s+/).every(function (part) { return hay.indexOf(part) !== -1; });
@@ -775,6 +975,37 @@
     return '<div class="row-model">' + bits.join(" · ") + "</div>";
   }
 
+  // "Milwaukee · M18 REDLITHIUM CP" / "Milwaukee · M12 FUEL" / "Milwaukee · PACKOUT"
+  function brandLineText(t) {
+    var bits = [];
+    var brand = String(t.brand || "").trim();
+    if (brand) bits.push(brand);
+    var plat = String(t.platform || "").trim();
+    var series = String(t.series || "").trim();
+    var line = [];
+    if (plat && plat.toLowerCase() !== brand.toLowerCase() && !/^manual hydraulic$/i.test(plat)) line.push(plat);
+    if (series && !/^standard$/i.test(series) && series.toLowerCase() !== plat.toLowerCase() && series.toLowerCase() !== brand.toLowerCase()) line.push(series);
+    if (line.length) bits.push(line.join(" "));
+    return bits;
+  }
+
+  function metaLine(t) {
+    var bits = brandLineText(t).map(esc);
+    if (t.model) bits.push('<span class="model-pair">Model <span class="model-no">' + esc(t.model) + "</span></span>");
+    if (!bits.length) return "";
+    return '<div class="row-model">' + bits.join(" · ") + "</div>";
+  }
+
+  // Brand-aware compact brand mark shown inside each tool card (never in the Sharma header).
+  function brandMark(t, extraClass) {
+    var brand = String(t.brand || "").trim();
+    if (!brand) return "";
+    if (/^milwaukee$/i.test(brand)) {
+      return '<span class="brand-mark brand-mark-milwaukee' + (extraClass ? " " + extraClass : "") + '" title="Milwaukee"><img src="assets/milwaukee-brand-mark.png" alt="Milwaukee"></span>';
+    }
+    return '<span class="brand-mark brand-mark-text' + (extraClass ? " " + extraClass : "") + '">' + esc(brand) + "</span>";
+  }
+
   function emptyMessage() {
     if (state.query.trim()) return "No tools match this search.";
     var st = state.statusFilter;
@@ -813,7 +1044,8 @@
       html += '<button class="gcard" data-open="' + esc(t.id) + '">' +
         '<div class="gphoto"><img src="' + esc(photoSrc(t)) + '" alt="" loading="lazy"></div>' +
         '<div class="gname">' + esc(t.name) + "</div>" +
-        '<div class="gfoot"><span class="gmeta">' + esc(t.tag) + (t.unitCount > 1 ? " · " + esc(t.unitLabel) : "") + "</span>" +
+        '<div class="gfoot"><span class="gmeta">' + esc(t.tag) + "</span>" +
+        brandMark(t, "brand-mark-grid") +
         '<span class="badge ' + esc(t.status) + '">' + esc(STATUSES[t.status]) + "</span></div>" +
         "</button>";
     });
@@ -844,7 +1076,8 @@
         '<button class="group-head" data-group="' + esc(k) + '" aria-expanded="' + open + '" aria-controls="' + gid + '">' +
         '<img class="thumb" src="' + esc(photoSrc(first)) + '" alt="">' +
         '<div class="row-main"><div class="row-title">' + esc(first.groupLabel || first.name) + "</div>" +
-        modelLine(first.brand, first.model) +
+        '<div class="row-meta row-meta-brand">' + brandMark(first) + "</div>" +
+        metaLine(first) +
         '<div class="row-meta">' + avail + " of " + items.length + " available</div></div>" +
         '<div class="row-side"><span class="count-badge">' + items.length + (items.length === 1 ? " unit" : " units") + '</span><span class="chev group-chev">›</span></div>' +
         "</button>";
@@ -922,8 +1155,8 @@
       html += '<button class="row" data-open="' + esc(t.id) + '">' +
         '<img class="thumb" src="' + esc(photoSrc(t)) + '" alt="">' +
         '<div class="row-main"><div class="row-title">' + esc(t.name) + motorBadge(t) + "</div>" +
-        '<div class="row-meta">' + esc(unitLine(t)) + "</div>" +
-        modelLine("", t.model) +
+        '<div class="row-meta row-meta-brand"><span>' + esc(unitLine(t)) + "</span>" + brandMark(t) + "</div>" +
+        metaLine(t) +
         '<div class="row-meta">' + esc(holderText(t)) + "</div></div>" +
         '<div class="row-side"><span class="badge ' + esc(t.status) + '">' + esc(STATUSES[t.status]) + '</span><span class="chev">›</span></div>' +
         "</button>";
@@ -1022,9 +1255,9 @@
     var html = '<div class="detail-hero">' +
       '<img src="' + esc(photoSrc(t)) + '" alt="">' +
       '<div><div class="detail-name">' + esc(t.name) + "</div>" +
-      '<div class="detail-sub">' + esc(t.brand || "") + (t.model ? " · Model " + esc(t.model) : "") + "</div>" +
+      '<div class="detail-sub detail-brand-line"><span>' + brandLineText(t).map(esc).join(" · ") + (t.model ? (brandLineText(t).length ? " · " : "") + 'Model <span class="model-no">' + esc(t.model) + "</span>" : "") + "</span></div>" +
       '<div class="detail-sub">' + esc(t.tag) + " · " + esc(t.unitLabel || "") + "</div>" +
-      '<div style="margin-top:8px"><span class="badge ' + esc(t.status) + '">' + esc(STATUSES[t.status]) + "</span></div></div></div>";
+      '<div class="detail-status-line" style="margin-top:8px"><span class="badge ' + esc(t.status) + '">' + esc(STATUSES[t.status]) + "</span>" + brandMark(t, "brand-mark-detail") + "</div></div></div>";
 
     html += '<div class="actions">';
     if (t.status === "checked_out") {
@@ -1307,7 +1540,8 @@
     var t = isNew ? normalizeTool({ id: nextTag(), tag: "" }) : clone(findTool(id));
     if (isNew) t.tag = t.id;
     var html = "";
-    html += '<div class="field"><label for="fName">Tool name</label><input id="fName" value="' + esc(t.name) + '" placeholder="Tool name"></div>';
+    html += '<div class="field"><label for="fName">Tool name</label><input id="fName" value="' + esc(t.name) + '" placeholder="What the tool is, e.g. Compact Spot Blower"></div>' +
+      '<p class="note field-hint">Start with what the tool is. Put the brand, M12/M18, and line (PACKOUT, FUEL…) in the Brand, Platform, and Series boxes; if typed at the start of the name they are moved there.</p>';
     html += '<div class="field-row"><div class="field"><label for="fBrand">Brand</label><input id="fBrand" value="' + esc(t.brand) + '"></div>' +
       '<div class="field"><label for="fModel">Model</label><input id="fModel" value="' + esc(t.model) + '"></div></div>';
     html += '<div class="field-row"><div class="field"><label for="fCat">Category</label><input id="fCat" value="' + esc(t.category) + '" placeholder="Category"></div>' +
@@ -1335,7 +1569,18 @@
       '<input type="hidden" id="fPhoto" value="' + esc(t.photo || "") + '"></div>';
 
     openSheet(isNew ? "Add Tool" : "Edit Tool", html, "Save", function () {
-      var name = ($("fName").value || "").trim();
+      var typedMeta = {
+        brand: ($("fBrand").value || "").trim(),
+        platform: ($("fPlatform").value || "").trim(),
+        series: ($("fSeries").value || "").trim()
+      };
+      var nameRes = normalizeTypedName(($("fName").value || "").trim(), typedMeta);
+      var name = nameRes.name;
+      if (nameRes.moved.length) {
+        $("fBrand").value = typedMeta.brand;
+        $("fPlatform").value = typedMeta.platform;
+        $("fSeries").value = typedMeta.series;
+      }
       if (!name) { toast("Enter a tool name"); return; }
       var qty = 1;
       if (isNew) qty = Math.max(1, Math.min(50, parseInt($("fQty").value, 10) || 1));
@@ -1389,7 +1634,9 @@
         toast(qty === 1 ? "Tool added" : qty + " units added");
       } else {
         var live = findTool(id);
+        var oldName = live.name;
         Object.assign(live, patch);
+        if (!live.groupLabel || live.groupLabel === oldName) live.groupLabel = name;
         live.updatedAt = nowIso();
         save();
         closeSheet();
@@ -1690,8 +1937,11 @@
         try { localStorage.setItem(priceFixKey, "1"); } catch (e) {}
       }
       if (added || refreshed) save({ localOnly: true });
+      reconcileCatalog(state.tools);
+      if (catalogPushNeeded) save({ localOnly: true });
     } else {
       state.tools = dropChargers(clone(seed.tools || []).map(normalizeTool));
+      reconcileCatalog(state.tools);
       save({ localOnly: true });
       var seenAll = {};
       state.tools.forEach(function (t) { seenAll[t.tag || t.id] = true; });

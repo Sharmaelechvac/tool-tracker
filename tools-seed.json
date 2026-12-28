@@ -6,14 +6,14 @@
     {
       "id": "TT-001",
       "tag": "TT-001",
-      "name": "M12 Subcompact 1/4\" Hex Impact",
+      "name": "1/4\" Hex Impact (Subcompact)",
       "brand": "Milwaukee",
       "model": "3450-20",
       "category": "Impact Drivers",
       "unitNumber": 1,
       "unitCount": 2,
       "unitLabel": "Unit #1",
-      "groupLabel": "M12 Subcompact 1/4\" Hex Impact",
+      "groupLabel": "1/4\" Hex Impact (Subcompact)",
       "serial": "",
       "price": 68.25,
       "priceNote": "Amazon price on Dec 26, 2026 (each)",
@@ -34,7 +34,7 @@
       "releaseDate": "April 2025",
       "purchaseDate": "",
       "warranty": "5-Year Tool",
-      "keySpecs": "1,100 in-lbs torque \u00b7 3,000 RPM \u00b7 1.3 lbs tool only",
+      "keySpecs": "1,100 in-lbs torque · 3,000 RPM · 1.3 lbs tool only",
       "stats": [
         {
           "label": "Max Torque",
@@ -42,11 +42,11 @@
         },
         {
           "label": "No-Load RPM",
-          "value": "0\u20133,000"
+          "value": "0–3,000"
         },
         {
           "label": "IPM",
-          "value": "0\u20134,100"
+          "value": "0–4,100"
         },
         {
           "label": "Length",
@@ -65,14 +65,14 @@
     {
       "id": "TT-002",
       "tag": "TT-002",
-      "name": "M12 Subcompact 1/4\" Hex Impact",
+      "name": "1/4\" Hex Impact (Subcompact)",
       "brand": "Milwaukee",
       "model": "3450-20",
       "category": "Impact Drivers",
       "unitNumber": 2,
       "unitCount": 2,
       "unitLabel": "Unit #2",
-      "groupLabel": "M12 Subcompact 1/4\" Hex Impact",
+      "groupLabel": "1/4\" Hex Impact (Subcompact)",
       "serial": "",
       "price": 68.25,
       "priceNote": "Amazon price on Dec 26, 2026 (each)",
@@ -93,7 +93,7 @@
       "releaseDate": "April 2025",
       "purchaseDate": "",
       "warranty": "5-Year Tool",
-      "keySpecs": "1,100 in-lbs torque \u00b7 3,000 RPM \u00b7 1.3 lbs tool only",
+      "keySpecs": "1,100 in-lbs torque · 3,000 RPM · 1.3 lbs tool only",
       "stats": [
         {
           "label": "Max Torque",
@@ -101,11 +101,11 @@
         },
         {
           "label": "No-Load RPM",
-          "value": "0\u20133,000"
+          "value": "0–3,000"
         },
         {
           "label": "IPM",
-          "value": "0\u20134,100"
+          "value": "0–4,100"
         },
         {
           "label": "Length",
@@ -124,14 +124,14 @@
     {
       "id": "TT-003",
       "tag": "TT-003",
-      "name": "M18 Compact 1/2\" Drill/Driver",
+      "name": "1/2\" Compact Drill/Driver",
       "brand": "Milwaukee",
       "model": "3601-20",
       "category": "Drills",
       "unitNumber": 1,
       "unitCount": 1,
       "unitLabel": "Unit #1",
-      "groupLabel": "M18 Compact 1/2\" Drill/Driver",
+      "groupLabel": "1/2\" Compact Drill/Driver",
       "serial": "",
       "price": null,
       "priceNote": "",
@@ -152,7 +152,7 @@
       "releaseDate": "August 2023",
       "purchaseDate": "",
       "warranty": "5-Year Tool",
-      "keySpecs": "550 in-lbs torque \u00b7 0-1,700 RPM \u00b7 2.3 lbs tool only",
+      "keySpecs": "550 in-lbs torque · 0-1,700 RPM · 2.3 lbs tool only",
       "stats": [
         {
           "label": "Peak Torque",
@@ -160,7 +160,7 @@
         },
         {
           "label": "Speed",
-          "value": "0\u2013550 / 0\u20131,700 RPM"
+          "value": "0–550 / 0–1,700 RPM"
         },
         {
           "label": "Chuck",
@@ -183,14 +183,14 @@
     {
       "id": "TT-004",
       "tag": "TT-004",
-      "name": "M18 Compact 1/4\" Hex Impact",
+      "name": "1/4\" Hex Impact (Compact)",
       "brand": "Milwaukee",
       "model": "3650-20",
       "category": "Impact Drivers",
       "unitNumber": 1,
       "unitCount": 1,
       "unitLabel": "Unit #1",
-      "groupLabel": "M18 Compact 1/4\" Hex Impact",
+      "groupLabel": "1/4\" Hex Impact (Compact)",
       "serial": "",
       "price": null,
       "priceNote": "",
@@ -211,7 +211,7 @@
       "releaseDate": "August 2023",
       "purchaseDate": "",
       "warranty": "5-Year Tool",
-      "keySpecs": "1,700 in-lbs peak torque \u00b7 0-3,600 RPM \u00b7 1.7 lbs tool only",
+      "keySpecs": "1,700 in-lbs peak torque · 0-3,600 RPM · 1.7 lbs tool only",
       "stats": [
         {
           "label": "Peak Torque",
@@ -219,11 +219,11 @@
         },
         {
           "label": "No-Load RPM",
-          "value": "0\u20133,600"
+          "value": "0–3,600"
         },
         {
           "label": "IPM",
-          "value": "0\u20134,900"
+          "value": "0–4,900"
         },
         {
           "label": "Length",
@@ -242,14 +242,14 @@
     {
       "id": "TT-005",
       "tag": "TT-005",
-      "name": "M18 HACKZALL One-Handed Recip Saw",
+      "name": "One-Handed Recip Saw",
       "brand": "Milwaukee",
       "model": "2625-20",
       "category": "Saws",
       "unitNumber": 1,
       "unitCount": 1,
       "unitLabel": "Unit #1",
-      "groupLabel": "M18 HACKZALL One-Handed Recip Saw",
+      "groupLabel": "One-Handed Recip Saw",
       "serial": "",
       "price": null,
       "priceNote": "",
@@ -270,11 +270,11 @@
       "releaseDate": "",
       "purchaseDate": "",
       "warranty": "5-Year Tool",
-      "keySpecs": "3,000 SPM \u00b7 3/4\" stroke \u00b7 4.1 lbs",
+      "keySpecs": "3,000 SPM · 3/4\" stroke · 4.1 lbs",
       "stats": [
         {
           "label": "SPM",
-          "value": "0\u20133,000"
+          "value": "0–3,000"
         },
         {
           "label": "Stroke Length",
@@ -297,14 +297,14 @@
     {
       "id": "TT-006",
       "tag": "TT-006",
-      "name": "M18 LED Stick Work Light",
+      "name": "LED Stick Work Light",
       "brand": "Milwaukee",
       "model": "2735-20",
       "category": "Lights",
       "unitNumber": 1,
       "unitCount": 1,
       "unitLabel": "Unit #1",
-      "groupLabel": "M18 LED Stick Work Light",
+      "groupLabel": "LED Stick Work Light",
       "serial": "",
       "price": null,
       "priceNote": "",
@@ -325,7 +325,7 @@
       "releaseDate": "",
       "purchaseDate": "",
       "warranty": "5-Year Tool, LED Limited Lifetime",
-      "keySpecs": "100 lumens \u00b7 1 lb",
+      "keySpecs": "100 lumens · 1 lb",
       "stats": [
         {
           "label": "Lumens",
@@ -352,14 +352,14 @@
     {
       "id": "TT-007",
       "tag": "TT-007",
-      "name": "M18 Oscillating Multi-Tool",
+      "name": "Oscillating Multi-Tool",
       "brand": "Milwaukee",
       "model": "2626-20",
       "category": "Multi-Tools",
       "unitNumber": 1,
       "unitCount": 1,
       "unitLabel": "Unit #1",
-      "groupLabel": "M18 Oscillating Multi-Tool",
+      "groupLabel": "Oscillating Multi-Tool",
       "serial": "",
       "price": null,
       "priceNote": "",
@@ -380,11 +380,11 @@
       "releaseDate": "October 2013",
       "purchaseDate": "",
       "warranty": "5-Year Tool",
-      "keySpecs": "11,000\u201318,000 OPM \u00b7 2.65 lbs",
+      "keySpecs": "11,000–18,000 OPM · 2.65 lbs",
       "stats": [
         {
           "label": "OPM",
-          "value": "11,000\u201318,000"
+          "value": "11,000–18,000"
         },
         {
           "label": "Speed Settings",
@@ -411,14 +411,14 @@
     {
       "id": "TT-008",
       "tag": "TT-008",
-      "name": "M18 REDLITHIUM XC 4.0Ah Battery",
+      "name": "4.0Ah XC Battery",
       "brand": "Milwaukee",
       "model": "48-11-1840",
       "category": "Batteries",
       "unitNumber": 1,
       "unitCount": 1,
       "unitLabel": "Unit #1",
-      "groupLabel": "M18 REDLITHIUM XC 4.0Ah Battery",
+      "groupLabel": "4.0Ah XC Battery",
       "serial": "",
       "price": null,
       "priceNote": "",
@@ -439,7 +439,7 @@
       "releaseDate": "",
       "purchaseDate": "",
       "warranty": "3-Year Battery",
-      "keySpecs": "18V \u00b7 4.0Ah \u00b7 1.7 lbs",
+      "keySpecs": "18V · 4.0Ah · 1.7 lbs",
       "stats": [
         {
           "label": "Voltage",
@@ -470,14 +470,14 @@
     {
       "id": "TT-009",
       "tag": "TT-009",
-      "name": "M18 REDLITHIUM CP 2.0Ah Battery",
+      "name": "2.0Ah Compact Battery",
       "brand": "Milwaukee",
       "model": "48-11-1820",
       "category": "Batteries",
       "unitNumber": 1,
-      "unitCount": 1,
+      "unitCount": 2,
       "unitLabel": "Unit #1",
-      "groupLabel": "M18 REDLITHIUM CP 2.0Ah Battery",
+      "groupLabel": "2.0Ah Compact Battery",
       "serial": "",
       "price": null,
       "priceNote": "",
@@ -498,7 +498,66 @@
       "releaseDate": "",
       "purchaseDate": "",
       "warranty": "2-Year Battery",
-      "keySpecs": "18V \u00b7 2.0Ah \u00b7 0.95 lb",
+      "keySpecs": "18V · 2.0Ah · 0.95 lb",
+      "stats": [
+        {
+          "label": "Voltage",
+          "value": "18V"
+        },
+        {
+          "label": "Capacity",
+          "value": "2.0 Ah"
+        },
+        {
+          "label": "Fuel Gauge",
+          "value": "Onboard"
+        },
+        {
+          "label": "Weight",
+          "value": "0.95 lb"
+        },
+        {
+          "label": "Rapid Charge",
+          "value": "25 min"
+        },
+        {
+          "label": "Standard Charge",
+          "value": "42 min"
+        }
+      ]
+    },
+    {
+      "id": "TT-039",
+      "tag": "TT-039",
+      "name": "2.0Ah Compact Battery",
+      "brand": "Milwaukee",
+      "model": "48-11-1820",
+      "category": "Batteries",
+      "unitNumber": 2,
+      "unitCount": 2,
+      "unitLabel": "Unit #2",
+      "groupLabel": "2.0Ah Compact Battery",
+      "serial": "",
+      "price": null,
+      "priceNote": "",
+      "vendor": "Home Depot",
+      "vendorItem": "341564749",
+      "url": "https://www.homedepot.com/p/Milwaukee-M18-18V-Lithium-Ion-Cordless-Combo-Kit-with-Two-Batteries-and-Charger-5-Tool-3692-25/341564749",
+      "photo": "assets/milwaukee-m18-48-11-1820.jpg",
+      "status": "available",
+      "condition": "",
+      "notes": "",
+      "holderType": "",
+      "holder": "",
+      "checkedOutAt": "",
+      "history": [],
+      "motorType": "Lithium-Ion Battery",
+      "platform": "M18",
+      "series": "REDLITHIUM CP",
+      "releaseDate": "",
+      "purchaseDate": "",
+      "warranty": "2-Year Battery",
+      "keySpecs": "18V · 2.0Ah · 0.95 lb",
       "stats": [
         {
           "label": "Voltage",
@@ -529,14 +588,14 @@
     {
       "id": "TT-012",
       "tag": "TT-012",
-      "name": "M18 REDLITHIUM XC 5.0Ah Battery",
+      "name": "5.0Ah XC Battery",
       "brand": "Milwaukee",
       "model": "48-11-1850",
       "category": "Batteries",
       "unitNumber": 1,
       "unitCount": 4,
       "unitLabel": "Unit #1",
-      "groupLabel": "M18 REDLITHIUM XC 5.0Ah Battery",
+      "groupLabel": "5.0Ah XC Battery",
       "serial": "",
       "price": 169.0,
       "priceNote": "Home Depot price on Dec 26, 2026 (each)",
@@ -557,7 +616,7 @@
       "releaseDate": "",
       "purchaseDate": "",
       "warranty": "3-Year Battery",
-      "keySpecs": "18V \u00b7 5.0Ah \u00b7 1.54 lbs",
+      "keySpecs": "18V · 5.0Ah · 1.54 lbs",
       "stats": [
         {
           "label": "Voltage",
@@ -588,14 +647,14 @@
     {
       "id": "TT-013",
       "tag": "TT-013",
-      "name": "M18 REDLITHIUM XC 5.0Ah Battery",
+      "name": "5.0Ah XC Battery",
       "brand": "Milwaukee",
       "model": "48-11-1850",
       "category": "Batteries",
       "unitNumber": 2,
       "unitCount": 4,
       "unitLabel": "Unit #2",
-      "groupLabel": "M18 REDLITHIUM XC 5.0Ah Battery",
+      "groupLabel": "5.0Ah XC Battery",
       "serial": "",
       "price": 169.0,
       "priceNote": "Home Depot price on Dec 26, 2026 (each)",
@@ -616,7 +675,7 @@
       "releaseDate": "",
       "purchaseDate": "",
       "warranty": "3-Year Battery",
-      "keySpecs": "18V \u00b7 5.0Ah \u00b7 1.54 lbs",
+      "keySpecs": "18V · 5.0Ah · 1.54 lbs",
       "stats": [
         {
           "label": "Voltage",
@@ -647,14 +706,14 @@
     {
       "id": "TT-014",
       "tag": "TT-014",
-      "name": "M18 REDLITHIUM XC 5.0Ah Battery",
+      "name": "5.0Ah XC Battery",
       "brand": "Milwaukee",
       "model": "48-11-1850",
       "category": "Batteries",
       "unitNumber": 3,
       "unitCount": 4,
       "unitLabel": "Unit #3",
-      "groupLabel": "M18 REDLITHIUM XC 5.0Ah Battery",
+      "groupLabel": "5.0Ah XC Battery",
       "serial": "",
       "price": 169.0,
       "priceNote": "Home Depot price on Dec 26, 2026 (each)",
@@ -675,7 +734,7 @@
       "releaseDate": "",
       "purchaseDate": "",
       "warranty": "3-Year Battery",
-      "keySpecs": "18V \u00b7 5.0Ah \u00b7 1.54 lbs",
+      "keySpecs": "18V · 5.0Ah · 1.54 lbs",
       "stats": [
         {
           "label": "Voltage",
@@ -706,14 +765,14 @@
     {
       "id": "TT-015",
       "tag": "TT-015",
-      "name": "M18 REDLITHIUM XC 5.0Ah Battery",
+      "name": "5.0Ah XC Battery",
       "brand": "Milwaukee",
       "model": "48-11-1850",
       "category": "Batteries",
       "unitNumber": 4,
       "unitCount": 4,
       "unitLabel": "Unit #4",
-      "groupLabel": "M18 REDLITHIUM XC 5.0Ah Battery",
+      "groupLabel": "5.0Ah XC Battery",
       "serial": "",
       "price": 169.0,
       "priceNote": "Home Depot price on Dec 26, 2026 (each)",
@@ -734,7 +793,7 @@
       "releaseDate": "",
       "purchaseDate": "",
       "warranty": "3-Year Battery",
-      "keySpecs": "18V \u00b7 5.0Ah \u00b7 1.54 lbs",
+      "keySpecs": "18V · 5.0Ah · 1.54 lbs",
       "stats": [
         {
           "label": "Voltage",
@@ -765,14 +824,14 @@
     {
       "id": "TT-016",
       "tag": "TT-016",
-      "name": "M18 1\" SDS-Plus D-Handle Rotary Hammer",
+      "name": "1\" SDS-Plus D-Handle Rotary Hammer",
       "brand": "Milwaukee",
       "model": "2613-20",
       "category": "Rotary Hammers",
       "unitNumber": 1,
       "unitCount": 1,
       "unitLabel": "Unit #1",
-      "groupLabel": "M18 1\" SDS-Plus D-Handle Rotary Hammer",
+      "groupLabel": "1\" SDS-Plus D-Handle Rotary Hammer",
       "serial": "",
       "price": 199.0,
       "priceNote": "Home Depot price on Dec 26, 2026 (sale price, was $249.00)",
@@ -793,7 +852,7 @@
       "releaseDate": "March 2023",
       "purchaseDate": "",
       "warranty": "5-Year Tool",
-      "keySpecs": "1\" SDS-Plus \u00b7 1.95 ft-lbs impact energy \u00b7 5.3 lbs tool only",
+      "keySpecs": "1\" SDS-Plus · 1.95 ft-lbs impact energy · 5.3 lbs tool only",
       "stats": [
         {
           "label": "Impact Energy",
@@ -824,14 +883,14 @@
     {
       "id": "TT-017",
       "tag": "TT-017",
-      "name": "M12 FUEL 2-1/2\" Compact Band Saw",
+      "name": "2-1/2\" Compact Band Saw",
       "brand": "Milwaukee",
       "model": "2529-20",
       "category": "Saws",
       "unitNumber": 1,
       "unitCount": 1,
       "unitLabel": "Unit #1",
-      "groupLabel": "M12 FUEL 2-1/2\" Compact Band Saw",
+      "groupLabel": "2-1/2\" Compact Band Saw",
       "serial": "",
       "price": 269.0,
       "priceNote": "Home Depot price on Dec 26, 2026",
@@ -852,11 +911,11 @@
       "releaseDate": "January 2021",
       "purchaseDate": "",
       "warranty": "5-Year Tool",
-      "keySpecs": "2-1/2\" cut capacity \u00b7 6 lbs",
+      "keySpecs": "2-1/2\" cut capacity · 6 lbs",
       "stats": [
         {
           "label": "Cut Capacity",
-          "value": "2-1/2 \u00d7 2-1/2 in"
+          "value": "2-1/2 × 2-1/2 in"
         },
         {
           "label": "Blade Length",
@@ -883,14 +942,14 @@
     {
       "id": "TT-018",
       "tag": "TT-018",
-      "name": "M12 Romex Cable Stapler",
+      "name": "Romex Cable Stapler",
       "brand": "Milwaukee",
       "model": "2448-20",
       "category": "Staplers",
       "unitNumber": 1,
       "unitCount": 1,
       "unitLabel": "Unit #1",
-      "groupLabel": "M12 Romex Cable Stapler",
+      "groupLabel": "Romex Cable Stapler",
       "serial": "",
       "price": 292.99,
       "priceNote": "Price from Sanjay's order screenshot on Dec 27, 2026",
@@ -911,7 +970,7 @@
       "releaseDate": "June 2022",
       "purchaseDate": "",
       "warranty": "3-Year Tool",
-      "keySpecs": "1\" insulated cable staples \u00b7 45-staple magazine \u00b7 4.6 lbs",
+      "keySpecs": "1\" insulated cable staples · 45-staple magazine · 4.6 lbs",
       "stats": [
         {
           "label": "Staples",
@@ -927,7 +986,7 @@
         },
         {
           "label": "Cable",
-          "value": "NM-B 14\u201310 AWG"
+          "value": "NM-B 14–10 AWG"
         },
         {
           "label": "Length",
@@ -942,14 +1001,14 @@
     {
       "id": "TT-019",
       "tag": "TT-019",
-      "name": "AMZCNC 8-Ton Hydraulic Knockout Kit (1/2\"\u20132\")",
+      "name": "8-Ton Hydraulic Knockout Kit (1/2\"–2\")",
       "brand": "AMZCNC",
       "model": "8-Ton",
       "category": "Knockout Punches",
       "unitNumber": 1,
       "unitCount": 1,
       "unitLabel": "Unit #1",
-      "groupLabel": "AMZCNC 8-Ton Hydraulic Knockout Kit (1/2\"\u20132\")",
+      "groupLabel": "8-Ton Hydraulic Knockout Kit (1/2\"–2\")",
       "serial": "",
       "price": 89.88,
       "priceNote": "Amazon price on Dec 27, 2026",
@@ -970,7 +1029,7 @@
       "releaseDate": "",
       "purchaseDate": "",
       "warranty": "",
-      "keySpecs": "8-ton ram \u00b7 6 dies, 1/2\" to 2\" conduit",
+      "keySpecs": "8-ton ram · 6 dies, 1/2\" to 2\" conduit",
       "stats": [
         {
           "label": "Force",
@@ -978,7 +1037,7 @@
         },
         {
           "label": "Dies",
-          "value": "6 (1/2\u20132 in Conduit)"
+          "value": "6 (1/2–2 in Conduit)"
         },
         {
           "label": "Max Steel",
@@ -990,7 +1049,7 @@
         },
         {
           "label": "Head",
-          "value": "360\u00b0 Rotating"
+          "value": "360° Rotating"
         },
         {
           "label": "Kit Weight",
@@ -1001,14 +1060,14 @@
     {
       "id": "TT-020",
       "tag": "TT-020",
-      "name": "PACKOUT Stackable Crate",
+      "name": "Stackable Crate",
       "brand": "Milwaukee",
       "model": "48-22-8440",
       "category": "Storage",
       "unitNumber": 1,
       "unitCount": 6,
       "unitLabel": "Unit #1",
-      "groupLabel": "PACKOUT Stackable Crate",
+      "groupLabel": "Stackable Crate",
       "serial": "",
       "price": 49.97,
       "priceNote": "Half of the $99.94 price for one 2-pack on Home Depot order WH57355170 (Dec 24, 2026), before that order's discount",
@@ -1029,19 +1088,19 @@
       "releaseDate": "November 2019",
       "purchaseDate": "Dec 24, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "50 lb capacity \u00b7 1,872 cu in",
+      "keySpecs": "50 lb capacity · 1,872 cu in",
       "stats": [
         {
           "label": "Weight Capacity",
           "value": "50 lb"
         },
         {
-          "label": "Exterior (W\u00d7D\u00d7H)",
-          "value": "18.7 \u00d7 15.3 \u00d7 9.9 in"
+          "label": "Exterior (W×D×H)",
+          "value": "18.7 × 15.3 × 9.9 in"
         },
         {
-          "label": "Interior (L\u00d7W\u00d7H)",
-          "value": "16 \u00d7 13 \u00d7 9 in"
+          "label": "Interior (L×W×H)",
+          "value": "16 × 13 × 9 in"
         },
         {
           "label": "Storage Volume",
@@ -1060,14 +1119,14 @@
     {
       "id": "TT-021",
       "tag": "TT-021",
-      "name": "PACKOUT Stackable Crate",
+      "name": "Stackable Crate",
       "brand": "Milwaukee",
       "model": "48-22-8440",
       "category": "Storage",
       "unitNumber": 2,
       "unitCount": 6,
       "unitLabel": "Unit #2",
-      "groupLabel": "PACKOUT Stackable Crate",
+      "groupLabel": "Stackable Crate",
       "serial": "",
       "price": 49.97,
       "priceNote": "Half of the $99.94 price for one 2-pack on Home Depot order WH57355170 (Dec 24, 2026), before that order's discount",
@@ -1088,19 +1147,19 @@
       "releaseDate": "November 2019",
       "purchaseDate": "Dec 24, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "50 lb capacity \u00b7 1,872 cu in",
+      "keySpecs": "50 lb capacity · 1,872 cu in",
       "stats": [
         {
           "label": "Weight Capacity",
           "value": "50 lb"
         },
         {
-          "label": "Exterior (W\u00d7D\u00d7H)",
-          "value": "18.7 \u00d7 15.3 \u00d7 9.9 in"
+          "label": "Exterior (W×D×H)",
+          "value": "18.7 × 15.3 × 9.9 in"
         },
         {
-          "label": "Interior (L\u00d7W\u00d7H)",
-          "value": "16 \u00d7 13 \u00d7 9 in"
+          "label": "Interior (L×W×H)",
+          "value": "16 × 13 × 9 in"
         },
         {
           "label": "Storage Volume",
@@ -1119,14 +1178,14 @@
     {
       "id": "TT-022",
       "tag": "TT-022",
-      "name": "PACKOUT Stackable Crate",
+      "name": "Stackable Crate",
       "brand": "Milwaukee",
       "model": "48-22-8440",
       "category": "Storage",
       "unitNumber": 3,
       "unitCount": 6,
       "unitLabel": "Unit #3",
-      "groupLabel": "PACKOUT Stackable Crate",
+      "groupLabel": "Stackable Crate",
       "serial": "",
       "price": 49.97,
       "priceNote": "Half of the $99.94 price for one 2-pack on Home Depot order WH57355170 (Dec 24, 2026), before that order's discount",
@@ -1147,19 +1206,19 @@
       "releaseDate": "November 2019",
       "purchaseDate": "Dec 24, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "50 lb capacity \u00b7 1,872 cu in",
+      "keySpecs": "50 lb capacity · 1,872 cu in",
       "stats": [
         {
           "label": "Weight Capacity",
           "value": "50 lb"
         },
         {
-          "label": "Exterior (W\u00d7D\u00d7H)",
-          "value": "18.7 \u00d7 15.3 \u00d7 9.9 in"
+          "label": "Exterior (W×D×H)",
+          "value": "18.7 × 15.3 × 9.9 in"
         },
         {
-          "label": "Interior (L\u00d7W\u00d7H)",
-          "value": "16 \u00d7 13 \u00d7 9 in"
+          "label": "Interior (L×W×H)",
+          "value": "16 × 13 × 9 in"
         },
         {
           "label": "Storage Volume",
@@ -1178,14 +1237,14 @@
     {
       "id": "TT-023",
       "tag": "TT-023",
-      "name": "PACKOUT Stackable Crate",
+      "name": "Stackable Crate",
       "brand": "Milwaukee",
       "model": "48-22-8440",
       "category": "Storage",
       "unitNumber": 4,
       "unitCount": 6,
       "unitLabel": "Unit #4",
-      "groupLabel": "PACKOUT Stackable Crate",
+      "groupLabel": "Stackable Crate",
       "serial": "",
       "price": 49.97,
       "priceNote": "Half of the $99.94 price for one 2-pack on Home Depot order WH57355170 (Dec 24, 2026), before that order's discount",
@@ -1206,19 +1265,19 @@
       "releaseDate": "November 2019",
       "purchaseDate": "Dec 24, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "50 lb capacity \u00b7 1,872 cu in",
+      "keySpecs": "50 lb capacity · 1,872 cu in",
       "stats": [
         {
           "label": "Weight Capacity",
           "value": "50 lb"
         },
         {
-          "label": "Exterior (W\u00d7D\u00d7H)",
-          "value": "18.7 \u00d7 15.3 \u00d7 9.9 in"
+          "label": "Exterior (W×D×H)",
+          "value": "18.7 × 15.3 × 9.9 in"
         },
         {
-          "label": "Interior (L\u00d7W\u00d7H)",
-          "value": "16 \u00d7 13 \u00d7 9 in"
+          "label": "Interior (L×W×H)",
+          "value": "16 × 13 × 9 in"
         },
         {
           "label": "Storage Volume",
@@ -1237,14 +1296,14 @@
     {
       "id": "TT-024",
       "tag": "TT-024",
-      "name": "PACKOUT Stackable Crate",
+      "name": "Stackable Crate",
       "brand": "Milwaukee",
       "model": "48-22-8440",
       "category": "Storage",
       "unitNumber": 5,
       "unitCount": 6,
       "unitLabel": "Unit #5",
-      "groupLabel": "PACKOUT Stackable Crate",
+      "groupLabel": "Stackable Crate",
       "serial": "",
       "price": 49.97,
       "priceNote": "Half of the $99.94 price for one 2-pack on Home Depot order WK49063815 (Dec 25, 2026), before that order's discount",
@@ -1265,19 +1324,19 @@
       "releaseDate": "November 2019",
       "purchaseDate": "Dec 24, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "50 lb capacity \u00b7 1,872 cu in",
+      "keySpecs": "50 lb capacity · 1,872 cu in",
       "stats": [
         {
           "label": "Weight Capacity",
           "value": "50 lb"
         },
         {
-          "label": "Exterior (W\u00d7D\u00d7H)",
-          "value": "18.7 \u00d7 15.3 \u00d7 9.9 in"
+          "label": "Exterior (W×D×H)",
+          "value": "18.7 × 15.3 × 9.9 in"
         },
         {
-          "label": "Interior (L\u00d7W\u00d7H)",
-          "value": "16 \u00d7 13 \u00d7 9 in"
+          "label": "Interior (L×W×H)",
+          "value": "16 × 13 × 9 in"
         },
         {
           "label": "Storage Volume",
@@ -1296,14 +1355,14 @@
     {
       "id": "TT-025",
       "tag": "TT-025",
-      "name": "PACKOUT Stackable Crate",
+      "name": "Stackable Crate",
       "brand": "Milwaukee",
       "model": "48-22-8440",
       "category": "Storage",
       "unitNumber": 6,
       "unitCount": 6,
       "unitLabel": "Unit #6",
-      "groupLabel": "PACKOUT Stackable Crate",
+      "groupLabel": "Stackable Crate",
       "serial": "",
       "price": 49.97,
       "priceNote": "Half of the $99.94 price for one 2-pack on Home Depot order WK49063815 (Dec 25, 2026), before that order's discount",
@@ -1324,19 +1383,19 @@
       "releaseDate": "November 2019",
       "purchaseDate": "Dec 24, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "50 lb capacity \u00b7 1,872 cu in",
+      "keySpecs": "50 lb capacity · 1,872 cu in",
       "stats": [
         {
           "label": "Weight Capacity",
           "value": "50 lb"
         },
         {
-          "label": "Exterior (W\u00d7D\u00d7H)",
-          "value": "18.7 \u00d7 15.3 \u00d7 9.9 in"
+          "label": "Exterior (W×D×H)",
+          "value": "18.7 × 15.3 × 9.9 in"
         },
         {
-          "label": "Interior (L\u00d7W\u00d7H)",
-          "value": "16 \u00d7 13 \u00d7 9 in"
+          "label": "Interior (L×W×H)",
+          "value": "16 × 13 × 9 in"
         },
         {
           "label": "Storage Volume",
@@ -1355,14 +1414,14 @@
     {
       "id": "TT-026",
       "tag": "TT-026",
-      "name": "PACKOUT 22\" Large Tool Box",
+      "name": "22\" Large Tool Box",
       "brand": "Milwaukee",
       "model": "48-22-8425",
       "category": "Storage",
       "unitNumber": 1,
       "unitCount": 3,
       "unitLabel": "Unit #1",
-      "groupLabel": "PACKOUT 22\" Large Tool Box",
+      "groupLabel": "22\" Large Tool Box",
       "serial": "",
       "price": 99.97,
       "priceNote": "Home Depot order WH57355170 (Dec 24, 2026) unit price, before that order's discount",
@@ -1383,15 +1442,15 @@
       "releaseDate": "",
       "purchaseDate": "Dec 24, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "22\" wide \u00b7 IP65 weather seal \u00b7 12.2 lbs",
+      "keySpecs": "22\" wide · IP65 weather seal · 12.2 lbs",
       "stats": [
         {
           "label": "Weight Capacity",
           "value": "100 lb"
         },
         {
-          "label": "Exterior (W\u00d7D\u00d7H)",
-          "value": "22.1 \u00d7 16.2 \u00d7 11.1 in"
+          "label": "Exterior (W×D×H)",
+          "value": "22.1 × 16.2 × 11.1 in"
         },
         {
           "label": "Weather Seal",
@@ -1414,14 +1473,14 @@
     {
       "id": "TT-027",
       "tag": "TT-027",
-      "name": "PACKOUT 22\" Large Tool Box",
+      "name": "22\" Large Tool Box",
       "brand": "Milwaukee",
       "model": "48-22-8425",
       "category": "Storage",
       "unitNumber": 2,
       "unitCount": 3,
       "unitLabel": "Unit #2",
-      "groupLabel": "PACKOUT 22\" Large Tool Box",
+      "groupLabel": "22\" Large Tool Box",
       "serial": "",
       "price": 99.97,
       "priceNote": "Home Depot order WH57355170 (Dec 24, 2026) unit price, before that order's discount",
@@ -1442,15 +1501,15 @@
       "releaseDate": "",
       "purchaseDate": "Dec 24, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "22\" wide \u00b7 IP65 weather seal \u00b7 12.2 lbs",
+      "keySpecs": "22\" wide · IP65 weather seal · 12.2 lbs",
       "stats": [
         {
           "label": "Weight Capacity",
           "value": "100 lb"
         },
         {
-          "label": "Exterior (W\u00d7D\u00d7H)",
-          "value": "22.1 \u00d7 16.2 \u00d7 11.1 in"
+          "label": "Exterior (W×D×H)",
+          "value": "22.1 × 16.2 × 11.1 in"
         },
         {
           "label": "Weather Seal",
@@ -1473,14 +1532,14 @@
     {
       "id": "TT-028",
       "tag": "TT-028",
-      "name": "PACKOUT Red Wall-Mount Cabinet",
+      "name": "Red Wall-Mount Cabinet",
       "brand": "Milwaukee",
       "model": "48-22-8445",
       "category": "Storage",
       "unitNumber": 1,
       "unitCount": 1,
       "unitLabel": "Unit #1",
-      "groupLabel": "PACKOUT Red Wall-Mount Cabinet",
+      "groupLabel": "Red Wall-Mount Cabinet",
       "serial": "",
       "price": 159.0,
       "priceNote": "Home Depot order WK49063815 (Dec 25, 2026) unit price, before that order's discount",
@@ -1501,15 +1560,15 @@
       "releaseDate": "June 2022",
       "purchaseDate": "Dec 25, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "19.5\" W x 14.7\" H x 14.5\" D \u00b7 50 lb capacity",
+      "keySpecs": "19.5\" W x 14.7\" H x 14.5\" D · 50 lb capacity",
       "stats": [
         {
           "label": "Weight Capacity",
           "value": "50 lb"
         },
         {
-          "label": "Exterior (W\u00d7D\u00d7H)",
-          "value": "19.5 \u00d7 14.5 \u00d7 14.7 in"
+          "label": "Exterior (W×D×H)",
+          "value": "19.5 × 14.5 × 14.7 in"
         },
         {
           "label": "Mounting",
@@ -1532,14 +1591,14 @@
     {
       "id": "TT-029",
       "tag": "TT-029",
-      "name": "PACKOUT Large Black Wall Plate",
+      "name": "Large Black Wall Plate",
       "brand": "Milwaukee",
       "model": "48-22-8497",
       "category": "Storage",
       "unitNumber": 1,
       "unitCount": 1,
       "unitLabel": "Unit #1",
-      "groupLabel": "PACKOUT Large Black Wall Plate",
+      "groupLabel": "Large Black Wall Plate",
       "serial": "",
       "price": 54.97,
       "priceNote": "Home Depot order WK49063815 (Dec 25, 2026) unit price, before that order's discount",
@@ -1560,7 +1619,7 @@
       "releaseDate": "July 2024",
       "purchaseDate": "Dec 25, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "20\" x 30.75\" wall plate \u00b7 150 lb capacity",
+      "keySpecs": "20\" x 30.75\" wall plate · 150 lb capacity",
       "stats": [
         {
           "label": "Wall Capacity",
@@ -1571,8 +1630,8 @@
           "value": "75 lb"
         },
         {
-          "label": "Size (W\u00d7H\u00d7D)",
-          "value": "30.75 \u00d7 20 \u00d7 1.2 in"
+          "label": "Size (W×H×D)",
+          "value": "30.75 × 20 × 1.2 in"
         },
         {
           "label": "Mounting",
@@ -1591,14 +1650,14 @@
     {
       "id": "TT-030",
       "tag": "TT-030",
-      "name": "PACKOUT Wall & Floor Mounting Plate",
+      "name": "Wall & Floor Mounting Plate",
       "brand": "Milwaukee",
       "model": "48-22-8485",
       "category": "Storage",
       "unitNumber": 1,
       "unitCount": 3,
       "unitLabel": "Unit #1",
-      "groupLabel": "PACKOUT Wall & Floor Mounting Plate",
+      "groupLabel": "Wall & Floor Mounting Plate",
       "serial": "",
       "price": 34.97,
       "priceNote": "Home Depot order WK49063815 (Dec 25, 2026) unit price, before that order's discount",
@@ -1619,7 +1678,7 @@
       "releaseDate": "August 2019",
       "purchaseDate": "Dec 25, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "50 lb wall-mounted \u00b7 100 lb floor-mounted",
+      "keySpecs": "50 lb wall-mounted · 100 lb floor-mounted",
       "stats": [
         {
           "label": "Wall Capacity",
@@ -1630,8 +1689,8 @@
           "value": "100 lb"
         },
         {
-          "label": "Size (W\u00d7L\u00d7H)",
-          "value": "23.4 \u00d7 18.4 \u00d7 1.1 in"
+          "label": "Size (W×L×H)",
+          "value": "23.4 × 18.4 × 1.1 in"
         },
         {
           "label": "Stud Spacing",
@@ -1650,14 +1709,14 @@
     {
       "id": "TT-031",
       "tag": "TT-031",
-      "name": "PACKOUT Wall & Floor Mounting Plate",
+      "name": "Wall & Floor Mounting Plate",
       "brand": "Milwaukee",
       "model": "48-22-8485",
       "category": "Storage",
       "unitNumber": 2,
       "unitCount": 3,
       "unitLabel": "Unit #2",
-      "groupLabel": "PACKOUT Wall & Floor Mounting Plate",
+      "groupLabel": "Wall & Floor Mounting Plate",
       "serial": "",
       "price": 34.97,
       "priceNote": "Home Depot order WK49063815 (Dec 25, 2026) unit price, before that order's discount",
@@ -1678,7 +1737,7 @@
       "releaseDate": "August 2019",
       "purchaseDate": "Dec 25, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "50 lb wall-mounted \u00b7 100 lb floor-mounted",
+      "keySpecs": "50 lb wall-mounted · 100 lb floor-mounted",
       "stats": [
         {
           "label": "Wall Capacity",
@@ -1689,8 +1748,8 @@
           "value": "100 lb"
         },
         {
-          "label": "Size (W\u00d7L\u00d7H)",
-          "value": "23.4 \u00d7 18.4 \u00d7 1.1 in"
+          "label": "Size (W×L×H)",
+          "value": "23.4 × 18.4 × 1.1 in"
         },
         {
           "label": "Stud Spacing",
@@ -1709,14 +1768,14 @@
     {
       "id": "TT-032",
       "tag": "TT-032",
-      "name": "PACKOUT Wall & Floor Mounting Plate",
+      "name": "Wall & Floor Mounting Plate",
       "brand": "Milwaukee",
       "model": "48-22-8485",
       "category": "Storage",
       "unitNumber": 3,
       "unitCount": 3,
       "unitLabel": "Unit #3",
-      "groupLabel": "PACKOUT Wall & Floor Mounting Plate",
+      "groupLabel": "Wall & Floor Mounting Plate",
       "serial": "",
       "price": 34.97,
       "priceNote": "Home Depot order WK49063815 (Dec 25, 2026) unit price, before that order's discount",
@@ -1737,7 +1796,7 @@
       "releaseDate": "August 2019",
       "purchaseDate": "Dec 25, 2026",
       "warranty": "Limited Lifetime",
-      "keySpecs": "50 lb wall-mounted \u00b7 100 lb floor-mounted",
+      "keySpecs": "50 lb wall-mounted · 100 lb floor-mounted",
       "stats": [
         {
           "label": "Wall Capacity",
@@ -1748,8 +1807,8 @@
           "value": "100 lb"
         },
         {
-          "label": "Size (W\u00d7L\u00d7H)",
-          "value": "23.4 \u00d7 18.4 \u00d7 1.1 in"
+          "label": "Size (W×L×H)",
+          "value": "23.4 × 18.4 × 1.1 in"
         },
         {
           "label": "Stud Spacing",
@@ -1768,14 +1827,14 @@
     {
       "id": "TT-033",
       "tag": "TT-033",
-      "name": "Milwaukee 24\" REDSTICK Box Level",
+      "name": "24\" Box Level",
       "brand": "Milwaukee",
       "model": "MLBX24",
       "category": "Levels",
       "unitNumber": 1,
       "unitCount": 1,
       "unitLabel": "Unit #1",
-      "groupLabel": "Milwaukee 24\" REDSTICK Box Level",
+      "groupLabel": "24\" Box Level",
       "serial": "",
       "price": null,
       "priceNote": "",
@@ -1796,7 +1855,7 @@
       "releaseDate": "",
       "purchaseDate": "",
       "warranty": "Limited Lifetime",
-      "keySpecs": "24\" box level \u00b7 accurate to .029\u00b0",
+      "keySpecs": "24\" box level · accurate to .029°",
       "stats": [
         {
           "label": "Length",
@@ -1804,7 +1863,7 @@
         },
         {
           "label": "Vial Accuracy",
-          "value": ".029\u00b0 (.0005 in/in)"
+          "value": ".029° (.0005 in/in)"
         },
         {
           "label": "Frame",
@@ -1827,14 +1886,14 @@
     {
       "id": "TT-034",
       "tag": "TT-034",
-      "name": "Milwaukee 48\" REDSTICK Box Level",
+      "name": "48\" Box Level",
       "brand": "Milwaukee",
       "model": "MLBX48",
       "category": "Levels",
       "unitNumber": 1,
       "unitCount": 1,
       "unitLabel": "Unit #1",
-      "groupLabel": "Milwaukee 48\" REDSTICK Box Level",
+      "groupLabel": "48\" Box Level",
       "serial": "",
       "price": null,
       "priceNote": "",
@@ -1855,7 +1914,7 @@
       "releaseDate": "",
       "purchaseDate": "",
       "warranty": "Limited Lifetime",
-      "keySpecs": "48\" box level \u00b7 accurate to .029\u00b0",
+      "keySpecs": "48\" box level · accurate to .029°",
       "stats": [
         {
           "label": "Length",
@@ -1863,7 +1922,7 @@
         },
         {
           "label": "Vial Accuracy",
-          "value": ".029\u00b0 (.0005 in/in)"
+          "value": ".029° (.0005 in/in)"
         },
         {
           "label": "Frame",
@@ -1886,14 +1945,14 @@
     {
       "id": "TT-035",
       "tag": "TT-035",
-      "name": "M12 HACKZALL One-Handed Recip Saw",
+      "name": "One-Handed Recip Saw",
       "brand": "Milwaukee",
       "model": "2420-20",
       "category": "Saws",
       "unitNumber": 1,
       "unitCount": 1,
       "unitLabel": "Unit #1",
-      "groupLabel": "M12 HACKZALL One-Handed Recip Saw",
+      "groupLabel": "One-Handed Recip Saw",
       "serial": "",
       "price": 78.0,
       "priceNote": "Amazon listing price on Dec 27, 2026",
@@ -1914,11 +1973,11 @@
       "releaseDate": "",
       "purchaseDate": "Dec 27, 2026",
       "warranty": "5-Year Tool",
-      "keySpecs": "3,000 SPM \u00b7 1/2\" stroke \u00b7 2.6 lbs",
+      "keySpecs": "3,000 SPM · 1/2\" stroke · 2.6 lbs",
       "stats": [
         {
           "label": "SPM",
-          "value": "0\u20133,000"
+          "value": "0–3,000"
         },
         {
           "label": "Stroke Length",
@@ -1945,14 +2004,14 @@
     {
       "id": "TT-036",
       "tag": "TT-036",
-      "name": "PACKOUT 22\" Large Tool Box",
+      "name": "22\" Large Tool Box",
       "brand": "Milwaukee",
       "model": "48-22-8425",
       "category": "Storage",
       "unitNumber": 3,
       "unitCount": 3,
       "unitLabel": "Unit #3",
-      "groupLabel": "PACKOUT 22\" Large Tool Box",
+      "groupLabel": "22\" Large Tool Box",
       "serial": "",
       "price": 99.97,
       "priceNote": "Same model as TT-026 and TT-027. Purchase date for this third box is not on a receipt.",
@@ -1973,15 +2032,15 @@
       "releaseDate": "",
       "purchaseDate": "",
       "warranty": "Limited Lifetime",
-      "keySpecs": "22\" wide \u00b7 IP65 weather seal \u00b7 12.2 lbs",
+      "keySpecs": "22\" wide · IP65 weather seal · 12.2 lbs",
       "stats": [
         {
           "label": "Weight Capacity",
           "value": "100 lb"
         },
         {
-          "label": "Exterior (W\u00d7D\u00d7H)",
-          "value": "22.1 \u00d7 16.2 \u00d7 11.1 in"
+          "label": "Exterior (W×D×H)",
+          "value": "22.1 × 16.2 × 11.1 in"
         },
         {
           "label": "Weather Seal",
@@ -2004,14 +2063,14 @@
     {
       "id": "TT-037",
       "tag": "TT-037",
-      "name": "M12 Compact Spot Blower",
+      "name": "Compact Spot Blower",
       "brand": "Milwaukee",
       "model": "0852-20",
       "category": "Blowers",
       "unitNumber": 1,
       "unitCount": 1,
       "unitLabel": "Unit #1",
-      "groupLabel": "M12 Compact Spot Blower",
+      "groupLabel": "Compact Spot Blower",
       "serial": "",
       "price": 82.99,
       "priceNote": "Price from Sanjay's order screenshot on Dec 27, 2026",
@@ -2032,7 +2091,7 @@
       "releaseDate": "August 2021",
       "purchaseDate": "",
       "warranty": "5-Year Tool",
-      "keySpecs": "175 CFM \u00b7 110 MPH \u00b7 2-speed + variable trigger \u00b7 3.3 lbs",
+      "keySpecs": "175 CFM · 110 MPH · 2-speed + variable trigger · 3.3 lbs",
       "stats": [
         {
           "label": "Air Volume",
@@ -2063,14 +2122,14 @@
     {
       "id": "TT-038",
       "tag": "TT-038",
-      "name": "M12 FUEL 3\" Compact Cut-Off Tool",
+      "name": "3\" Compact Cut-Off Tool",
       "brand": "Milwaukee",
       "model": "2522-20",
       "category": "Saws",
       "unitNumber": 1,
       "unitCount": 1,
       "unitLabel": "Unit #1",
-      "groupLabel": "M12 FUEL 3\" Compact Cut-Off Tool",
+      "groupLabel": "3\" Compact Cut-Off Tool",
       "serial": "",
       "price": 103.99,
       "priceNote": "Price from Sanjay's order screenshot on Dec 27, 2026",
@@ -2091,7 +2150,7 @@
       "releaseDate": "September 2018",
       "purchaseDate": "",
       "warranty": "5-Year Tool",
-      "keySpecs": "20,000 RPM \u00b7 3\" wheel \u00b7 reversible rotation \u00b7 0.64\" max cut depth \u00b7 1.52 lbs",
+      "keySpecs": "20,000 RPM · 3\" wheel · reversible rotation · 0.64\" max cut depth · 1.52 lbs",
       "stats": [
         {
           "label": "No-Load RPM",
