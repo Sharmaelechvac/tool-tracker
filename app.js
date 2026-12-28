@@ -431,6 +431,42 @@
     return list;
   }
 
+  // Verified manufacturer release dates by model number.
+  // Used only to fill a blank Release date; a date someone typed is never overwritten.
+  var CANONICAL_RELEASE_DATES = {
+    "3450-20": "April 2025",
+    "3601-20": "August 2023",
+    "3650-20": "August 2023",
+    "2625-20": "August 2010",
+    "2735-20": "August 2011",
+    "2626-20": "October 2013",
+    "48-11-1850": "November 2014",
+    "2613-20": "March 2023",
+    "2529-20": "January 2021",
+    "2448-20": "June 2022",
+    "8-Ton": "January 2022",
+    "48-22-8440": "November 2019",
+    "48-22-8425": "September 2017",
+    "48-22-8445": "June 2022",
+    "48-22-8497": "July 2024",
+    "48-22-8485": "August 2019",
+    "MLBX24": "November 2016",
+    "MLBX48": "November 2016",
+    "2420-20": "September 2008",
+    "0852-20": "August 2021",
+    "2522-20": "September 2018"
+  };
+
+  function fillReleaseDateFromModel(t) {
+    if (!t || (t.releaseDate != null && String(t.releaseDate).trim() !== "")) return false;
+    var model = String(t.model || "").trim();
+    if (!model) return false;
+    var d = CANONICAL_RELEASE_DATES[model] || CANONICAL_RELEASE_DATES[model.toUpperCase()];
+    if (!d) return false;
+    t.releaseDate = d;
+    return true;
+  }
+
   function applySeedRefresh(tools) {
     var list = dropChargers((tools || []).map(normalizeTool));
     if (!state.seed) return list;
@@ -448,10 +484,12 @@
       if (stats && stats.length && (!Array.isArray(t.stats) || !t.stats.length)) {
         t.stats = clone(stats);
       }
-      if (!src) return;
-      specFields.forEach(function (f) {
-        if ((t[f] == null || t[f] === "") && src[f]) t[f] = src[f];
-      });
+      if (src) {
+        specFields.forEach(function (f) {
+          if ((t[f] == null || t[f] === "") && src[f]) t[f] = src[f];
+        });
+      }
+      fillReleaseDateFromModel(t);
     });
     return reconcileCatalog(list);
   }
@@ -1916,6 +1954,9 @@
           t.unitCount = 3;
           refreshed = true;
         }
+      });
+      state.tools.forEach(function (t) {
+        if (fillReleaseDateFromModel(t)) refreshed = true;
       });
       // One-time fill of the M12 cable stapler price (TT-018) when this phone still has it blank.
       // A price someone typed is left alone, and a later blank stays blank after this runs once.
