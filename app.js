@@ -702,7 +702,7 @@
     else document.documentElement.removeAttribute("data-theme");
     try { localStorage.setItem(THEME_KEY, dark ? "dark" : "light"); } catch (e) {}
     var meta = $("themeColor");
-    if (meta) meta.setAttribute("content", dark ? "#000000" : "#F2F2F7");
+    if (meta) meta.setAttribute("content", "#162B5A");
   }
 
   function currentTheme() {
@@ -763,8 +763,27 @@
     var bits = [t.tag];
     if (t.unitCount > 1 || (t.unitLabel && t.unitLabel !== "Unit #1")) bits.push(t.unitLabel);
     else if (t.unitLabel) bits.push(t.unitLabel);
-    if (t.model) bits.push("Model " + t.model);
     return bits.join(" · ");
+  }
+
+  // Model number gets its own line so the full part number is never cut off on a phone.
+  function modelLine(brand, model) {
+    var bits = [];
+    if (brand) bits.push(esc(brand));
+    if (model) bits.push('Model <span class="model-no">' + esc(model) + "</span>");
+    if (!bits.length) return "";
+    return '<div class="row-model">' + bits.join(" · ") + "</div>";
+  }
+
+  function emptyMessage() {
+    if (state.query.trim()) return "No tools match this search.";
+    var st = state.statusFilter;
+    if (st === "checked_out") return "No tools checked out.";
+    if (st === "maintenance") return "No tools in maintenance.";
+    if (st === "missing") return "No missing tools.";
+    if (st === "available") return "No tools available.";
+    if (state.categoryFilter !== "all") return "No tools in " + state.categoryFilter + ".";
+    return "No tools yet.";
   }
 
   function currentLayout() {
@@ -825,7 +844,7 @@
         '<button class="group-head" data-group="' + esc(k) + '" aria-expanded="' + open + '" aria-controls="' + gid + '">' +
         '<img class="thumb" src="' + esc(photoSrc(first)) + '" alt="">' +
         '<div class="row-main"><div class="row-title">' + esc(first.groupLabel || first.name) + "</div>" +
-        '<div class="row-meta">' + esc([first.brand, first.model ? "Model " + first.model : ""].filter(Boolean).join(" · ")) + "</div>" +
+        modelLine(first.brand, first.model) +
         '<div class="row-meta">' + avail + " of " + items.length + " available</div></div>" +
         '<div class="row-side"><span class="count-badge">' + items.length + (items.length === 1 ? " unit" : " units") + '</span><span class="chev group-chev">›</span></div>' +
         "</button>";
@@ -869,18 +888,18 @@
       "</div>";
 
     var cats = categories();
-    html += '<div class="chips" id="catChips">';
+    html += '<div class="chips-wrap" id="chipsWrap"><div class="chips" id="catChips">';
     html += '<button class="chip' + (state.categoryFilter === "all" ? " active" : "") + '" data-cat="all">All categories</button>';
     cats.forEach(function (cat) {
       html += '<button class="chip' + (state.categoryFilter === cat ? " active" : "") + '" data-cat="' + esc(cat) + '">' + esc(cat) + "</button>";
     });
-    html += "</div>";
+    html += "</div></div>";
 
     html += toolbarHtml();
 
     var list = sortTools(filteredTools());
     if (!list.length) {
-      html += '<div class="empty">No tools match this search.</div>';
+      html += '<div class="empty">' + esc(emptyMessage()) + "</div>";
       main.innerHTML = html;
       bindTools();
       return;
@@ -904,6 +923,7 @@
         '<img class="thumb" src="' + esc(photoSrc(t)) + '" alt="">' +
         '<div class="row-main"><div class="row-title">' + esc(t.name) + motorBadge(t) + "</div>" +
         '<div class="row-meta">' + esc(unitLine(t)) + "</div>" +
+        modelLine("", t.model) +
         '<div class="row-meta">' + esc(holderText(t)) + "</div></div>" +
         '<div class="row-side"><span class="badge ' + esc(t.status) + '">' + esc(STATUSES[t.status]) + '</span><span class="chev">›</span></div>' +
         "</button>";
@@ -948,6 +968,21 @@
         renderTools();
       });
     });
+    var chipsEl = $("catChips");
+    var chipsWrap = $("chipsWrap");
+    if (chipsEl && chipsWrap) {
+      var updateFade = function () {
+        var atEnd = chipsEl.scrollLeft + chipsEl.clientWidth >= chipsEl.scrollWidth - 2;
+        chipsWrap.classList.toggle("at-end", atEnd);
+      };
+      chipsEl.addEventListener("scroll", updateFade, { passive: true });
+      updateFade();
+      var activeChip = chipsEl.querySelector(".chip.active");
+      if (activeChip && activeChip.offsetLeft + activeChip.offsetWidth > chipsEl.clientWidth) {
+        chipsEl.scrollLeft = activeChip.offsetLeft - 16;
+        updateFade();
+      }
+    }
     var search = $("searchInput");
     if (search) {
       search.addEventListener("input", function () {
@@ -1211,7 +1246,7 @@
       '<input id="holderName" type="text" autocomplete="off" placeholder="Name" value="' + esc(moving ? (t.holder || "") : "") + '"></div>';
     html += '<div class="field"><label for="checkoutNote">Note (optional)</label>' +
       '<textarea id="checkoutNote" placeholder="Optional note"></textarea></div>';
-    openSheet(moving ? "Move Tool" : "Check Out", html, moving ? "Move" : "Check Out", function () {
+    openSheet(moving ? "Move Tool" : "Check Out", html, moving ? "Move" : "Done", function () {
       var active = sheetBody.querySelector("#holderChoice button.active");
       var ht = active ? active.getAttribute("data-ht") : "crew";
       var name = ($("holderName").value || "").trim();
